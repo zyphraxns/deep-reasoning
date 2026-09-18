@@ -144,4 +144,4 @@ See [CONTRIBUTING.md](CONTRIBUTING.md). Bug reports about the instructions thems
 
 ## License
 
-[MIT](LICENSE) © 2026 liamqiu
+[MIT](LICENSE) © 2026 Ziliang Qiu
