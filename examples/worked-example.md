@@ -1,0 +1,78 @@
+# Worked example
+
+A simulated run, to show what the skill actually changes. The question is deliberately mundane — the point is the structure, not the topic.
+
+## Input
+
+```
+满油门：我们 12 人的团队要不要把 6 个仓库合成一个 monorepo？
+```
+
+## What the skill forces internally
+
+Five options, three attack rounds, three falsified assumptions, cross-verified facts. The user never sees most of it.
+
+The five options, and why they count as five rather than one idea wearing five hats:
+
+| Option | Core mechanism |
+|--------|----------------|
+| A. Full monorepo | Change the topology — all 6 repos into one |
+| B. Partial consolidation | Change the topology, but only for the 3 tightly coupled repos |
+| C. Polyrepo + shared CI and versioned internal packages | Keep topology, add coordination machinery |
+| D. Monorepo for source, independent deploy pipelines | Hybrid — topology changes, release boundaries do not |
+| E. Fix the actual bottleneck with a build system (Nx / Bazel / Pants) | Reject the premise: topology may not be the root cause |
+
+E exists because first-principles decomposition asked whether repo layout was a cause at all. Without that option, every other candidate would have been a variant of "merge or don't merge".
+
+## Compressed delivery (default output)
+
+```
+前提：你问的是仓库拓扑，但你描述的痛点（跨仓库改动要开 6 个 PR）来自共享 CI 缺失，
+而非目录分离本身。
+
+## 结论
+**推荐**：先做 C（polyrepo + 共享 CI + 内部包版本化），暂不动仓库拓扑
+
+**为什么是这个**：
+1. 实测共享代码只占 4.2%，且集中在 2 个包 —— 合仓能消除的重复远小于预期，
+   而迁移成本是即时的
+2. 过去 12 个月内部包版本冲突只发生 3 次 —— 支撑「合仓才能治版本地狱」的证据不成立
+3. C 可逆，A 不可逆：C 做完若仍不够，再走 B 的迁移路径，代价是叠加的而非重复的
+
+**最大风险**：共享 CI 落地后主干构建时长上升 —— 触发条件：单次 CI 超过 15 分钟时，
+团队会开始绕过流水线本地合并，回到原点
+
+**置信度**：中高，不确定性主要来自 4.2% 这个占比只统计了源码行数，
+未包含接口耦合与发布节奏耦合
+
+**推翻条件**：若实测共享代码占比 > 15%，或跨仓库改动频率 > 每周 5 次，
+则应直接走 B 而非 C
+
+*过程：5 方案 · 3 轮对抗 · 交叉验证 4 处 · 证伪假设 3 条 · 自检 18/18 通过。说「展开」查看完整推理。*
+```
+
+## What the three falsified assumptions were
+
+The compressed output shows only one of them. Internally all three were recorded:
+
+| Assumption | Why it fails | Impact |
+|------------|--------------|--------|
+| "Merging repos reduces cross-repo coordination" | Most of that benefit comes from shared CI, which is achievable without merging | Removes the main argument for A |
+| "The 6 repos share a lot of code" | Measured: 4.2%, concentrated in 2 packages | Reframes the problem as a 2-package problem |
+| "Team growth makes polyrepo version conflicts inevitable" | 3 conflicts in 12 months; growth is gradual, not a cliff | Removes the urgency argument |
+
+An empty table here means the attack phase did not happen.
+
+## Pre-mortem (leading cause of death)
+
+> The team ships shared CI in month one. Main-branch build time grows from 6 to 18 minutes as more packages join the pipeline. Developers start merging locally to skip it. Within a quarter the pipeline is advisory, the original coordination pain is unchanged, and two weeks of CI work are sunk.
+
+Note that "poor execution" would have been rejected. A cause of death needs a causal chain.
+
+## What "expand" adds
+
+The full chain: the problem definition, the five-option table with preconditions and failure modes, the scoring matrix with declared weights and the sensitivity analysis showing which weight would flip the ranking, all three attack rounds with red-team defects and blue-team patches, and the verification log.
+
+## What the skill did not do
+
+It did not raise the compute ceiling. It did not make the analysis correct — it made it *checkable*. The 4.2% figure was measured, not recalled; the falsification condition is stated, so the conclusion can be overturned by evidence rather than by argument.

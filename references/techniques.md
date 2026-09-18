@@ -1,0 +1,113 @@
+# Operating manual for the four techniques
+
+Generative techniques answer "what else could be true"; adversarial techniques answer "does it survive contact". Doing only one of the two always produces a half-finished result.
+
+---
+
+## Generative 1: First principles + MECE decomposition
+
+**What it fixes:** copied convention, reasoning by analogy, missed dimensions.
+
+**Procedure:**
+
+1. List every premise the problem treats as a given. Ask of each: is this a fact, or a convention? How far down can it be decomposed?
+2. Reduce to irreducible facts — physical constraints, mathematical relations, observed user behaviour, rules that cannot be broken.
+3. Derive upward from those facts, not from "how people usually do it".
+4. Split the problem space MECE: at any level, sub-problems must be mutually exclusive (no overlap) and collectively exhaustive (no gaps).
+5. Test the split. Take a concrete case and check that it lands in exactly one sub-problem. Landing in several, or in none, means the split is wrong.
+
+**Test:** the splitting dimension should come from the structure of the problem itself — time, actor, process stage, constraint type — not from "the usual handful of aspects".
+
+**Anti-patterns:**
+
+- "An app needs to consider tech, product, and operations" — that is a platitude, not a decomposition.
+- Sub-problems that overlap, e.g. "performance" and "user experience" sitting at the same level.
+- Stopping at "because that's how the industry does it" — precisely what first principles exist to remove.
+
+---
+
+## Generative 2: Parallel options + scoring matrix
+
+**What it fixes:** submitting the first idea, and the self-deception of "I analysed it and still landed on my first instinct".
+
+**Procedure:**
+
+1. Produce enough candidates before evaluating any of them (counts are in the hard floors in SKILL.md).
+2. Force differentiation. A new option must differ from existing ones in **core mechanism**. Only three sources of difference count:
+   - change the constraint (what if this limit could be relaxed?)
+   - change the objective's weighting (what if a different metric came first?)
+   - change the layer (what if it were solved upstream, downstream, or somewhere else entirely?)
+3. Declare evaluation dimensions and weights **before** scoring. Every weight must be justifiable — who cares about this, and why is it worth that much?
+4. After scoring, run a sensitivity analysis: move the heaviest weight up and down and see whether the ranking flips. If it flips, the conclusion is highly weight-sensitive and that must be reported.
+5. Record why each eliminated option was eliminated — it may revive during the attack phase.
+
+**Test:** if two options differ only in parameters, naming, or implementation detail, they are one option.
+
+**Anti-patterns:**
+
+- Three options that are "do it conservatively / normally / aggressively" — that is interpolation along one axis, not three options.
+- The matrix selects exactly what you wanted to recommend from the start, with no explanation.
+- Weights written as "25% each" — that means the weights were never considered.
+
+---
+
+## Adversarial 1: Red team / blue team rounds
+
+**What it fixes:** the model starts defending its own first draft, and every subsequent analysis becomes motivated reasoning.
+
+**Procedure:**
+
+1. **Steelman.** Build the option under attack up to its strongest form — supply the preconditions it deserves, grant it its most favourable assumptions, implement it the best way it could be implemented. Attacking a weak version proves nothing.
+2. **Red team.** Hunt for defects. Each defect must state: trigger condition, severity, and the basis for its probability estimate. "There may be compatibility risks" is not a defect — it cannot be adjudicated.
+3. **Blue team.** For each defect, either give a fix or argue explicitly that it cannot be fixed. Unfixable defects go straight into the risk section of the conclusion.
+4. Record which assumptions this round falsified — premises believed to hold that in fact do not.
+5. Repeat for the required number of rounds (see hard floors), each round attacking the previously patched version.
+6. If a round finds zero defects and falsifies zero assumptions, the attack was too weak. Switch angle and redo — do not record it as a pass.
+
+**Attack angles available to the red team** (do not use only the first):
+
+- Premise failure: under what conditions does the option's dependency not hold?
+- Boundaries and extreme inputs: what happens at 10x, 100x scale?
+- Second-order effects: what does success itself set off?
+- Implementation failure: what happens when people do not execute as designed?
+- Time: does it still hold in six months, in three years?
+- Inversion: if you wanted this option to fail, how would you guarantee it?
+
+**Anti-patterns:**
+
+- Attacking the weak draft you wrote yourself (straw man).
+- A defect list full of "watch out for X" with no trigger condition.
+- The blue team patches every defect at zero cost — real patches always cost something.
+
+---
+
+## Adversarial 2: Falsification + pre-mortem
+
+**What it fixes:** confirmation bias toward supporting evidence, and systematic overconfidence in the probability of success.
+
+**Procedure:**
+
+1. **Actively falsify.** Write down explicitly: "if my conclusion is wrong, what is the most likely reason?" Then go looking for that evidence. When counter-evidence is found, present it as found — never soften it.
+2. **Weigh counter-evidence.** Deliberately list evidence for and against, then compare their **quality** — source reliability, sample size, recency — not just their quantity.
+3. **Pre-mortem.** Assume you are in the future and the option has failed completely. Work backwards for five minutes to find why. Write 3-5 specific causes of death, each with a full causal chain. "Poor execution" is not a cause of death, it is a symptom.
+4. **Falsification condition.** State explicitly: "if signal X appears, this conclusion should be overturned." If you cannot write one, the conclusion is not falsifiable — which means there is no conclusion.
+5. **Confidence statement.** Attach a confidence level (high / medium / low) and name the main source of uncertainty.
+
+**Test:** an unfalsifiable conclusion is not a strong conclusion, it is an evasion.
+
+**Anti-patterns:**
+
+- "All things considered, option A is better" — with no statement of when A becomes wrong.
+- A pre-mortem that lists "poor team communication" — that is a symptom of a cause of death, not the cause.
+- Finding counter-evidence and appending "but the overall impact is limited" without support.
+
+---
+
+## Choosing a combination
+
+| Problem type | Recommended combination |
+|--------------|------------------------|
+| Brand new, no existing options | First principles → parallel options → falsification |
+| Existing options, need a decision | Steelman → red/blue rounds → pre-mortem |
+| Option chosen, assessing risk | Pre-mortem primary, red team to finish |
+| Pure ideation | Parallel options + MECE split, scale back the attack phase |

@@ -1,0 +1,125 @@
+# Checklist and delivery templates
+
+Process quality is guarded by the checklist (**run internally, never shown**). What reaches the user is always compressed. The two are strictly separated.
+
+## Three delivery modes
+
+| Mode | Trigger | Content |
+|------|---------|---------|
+| Compressed | Default | The templates below, 10-30 lines |
+| Expanded | User says "expand" | The full reasoning chain, every intermediate artifact |
+| Saved | User says "save" | Full reasoning written to a markdown file and delivered as an artifact; the chat reply stays compressed |
+
+---
+
+## Compressed delivery templates
+
+### T2 default (~20 lines)
+
+```
+Assumption: <one sentence. Only when the problem definition diverges from the user's
+literal wording; otherwise omit this line>
+
+## Conclusion
+**Recommendation:** <option name>
+
+**Why this one:**
+1. <decisive reason pointing at a specific piece of evidence — it must distinguish
+   this option from the runner-up>
+2. <same>
+3. <same>
+
+**Largest risk:** <one> — trigger: <the signal at which it breaks>
+**Confidence:** <high / medium / low>, mainly because of <source>
+**Falsification condition:** if <observable signal> appears, revisit this conclusion
+
+*Process: 3 options · 2 attack rounds · 2 assumptions falsified · checklist 18/18 passed. Say "expand" for the full chain.*
+```
+
+### T1 fast (~10 lines)
+
+Keep: recommendation, 2 reasons, largest risk with trigger, falsification condition, process line. Drop: the confidence breakdown, runner-up discussion.
+
+### T3 full throttle (~30 lines)
+
+Everything in T2, plus: 4-5 reasons, the runner-up and why it lost (1 line), the pre-mortem's leading cause of death, and one line naming the key falsified assumption. The process line becomes: `5 options · 3 attack rounds · 4 cross-verifications · 3 assumptions falsified · checklist 18/18 passed`.
+
+### "Be brief" mode
+
+Only: recommendation, the single most decisive reason, largest risk, falsification condition, process line. **Internal process intensity does not drop.**
+
+---
+
+## The process line (mandatory)
+
+The last line of every compressed delivery carries book-keeping evidence:
+
+```
+*Process: <N> options · <N> attack rounds · <N> assumptions falsified · checklist <N>/<N> passed. Say "expand" for the full chain.*
+```
+
+This line is a public deterrent aimed at the model itself: published numbers mean a skipped attack phase is visible immediately. Never omit it. Never replace it with a vague phrase such as "fully analysed".
+
+---
+
+## Expanded mode template
+
+Only on request. This is the reasoning transcript and it is allowed to be long — the user asked for it.
+
+1. **Problem definition** — 3-5 sentences: substance, boundary, success criterion, constraints
+2. **Option space** — table with columns Option / Core mechanism / Preconditions / Cost / Failure mode
+3. **Scoring matrix** — dimensions and weights first (with justification), then scores, then a weight sensitivity analysis (which weight would flip the ranking)
+4. **Attack log** — per round: version attacked → red team defects (trigger / severity / probability basis) → blue team patches (with cost) → assumptions falsified this round
+5. **Falsified assumptions** — table with columns Assumption / Why it fails / Impact
+6. **Pre-mortem** — assume the option failed; 3-5 specific causes of death, each with a full causal chain
+7. **Verification log** — what was checked, the source, the finding
+8. **Checklist result** — the full ticked table
+
+An empty falsified-assumptions table means the attack phase did not happen. Redo it.
+
+---
+
+## Checklist (internal)
+
+Verify every item. All must pass before delivery. Report to the user as a single line: `checklist <N>/<N> passed`. Any failed item must be fixed, or its failure stated explicitly in the delivery.
+
+### Divergence
+
+- [ ] Option count meets the hard floor for the current tier
+- [ ] Any two options differ in core mechanism (not parameters or naming)
+- [ ] Every option states its cost and failure mode
+- [ ] Dimensions and weights were declared **before** scoring
+- [ ] Weights are justifiable (not "25% each")
+- [ ] A weight sensitivity analysis was performed
+
+### Attack
+
+- [ ] The target was the steelmanned strongest version, not a straw man
+- [ ] Every defect has a trigger condition and a consequence, not "note that X"
+- [ ] Every blue-team patch states its cost
+- [ ] Attack rounds meet the hard floor
+- [ ] At least 3 different attack angles were used
+- [ ] Falsified assumptions meet the hard floor
+
+### Evidence
+
+- [ ] Checkable facts in the chain were actually verified (file / command / search)
+- [ ] Factual conclusions cite a source
+- [ ] Counter-evidence was actively sought, and it appears in the delivery
+
+### Delivery
+
+- [ ] A falsification condition is present
+- [ ] Confidence and its main uncertainty source are stated
+- [ ] The largest risk states its trigger condition
+- [ ] The process line is present and its numbers are true
+- [ ] Pre-mortem causes of death have full causal chains, not "poor execution"
+
+### Laziness review (any hit means redo)
+
+- [ ] Are two of the options merely variants of each other?
+- [ ] Did the attack phase produce only generic risks?
+- [ ] Does the matrix select the initial instinct with no explanation?
+- [ ] Were any assumptions actually falsified at all?
+- [ ] Does the delivery read like an untested intuition, with no trace of attack?
+- [ ] Was any counter-evidence hidden?

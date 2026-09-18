@@ -1,0 +1,151 @@
+---
+name: deep-reasoning
+description: Force maximum-effort reasoning — diverge into several fundamentally different options, attack each one adversarially, then deliver a compressed conclusion with the full reasoning chain available on request. Use ONLY when the user explicitly asks for deeper or more rigorous thinking, e.g. 「深度思考」「深度推理」「满油门」「踩到底」「想全一点」「别偷懒」「认真想」, "think harder", "think deeply", "deep think", "consider everything", "what am I missing", "poke holes in this". Do not invoke on simple factual lookups, single-step instructions, or formatting tasks. This skill constrains the model's own reasoning process; to interrogate the user's plan instead, use a separate interviewing skill.
+---
+
+# Deep Reasoning
+
+## Core principles
+
+This skill cannot increase a model's compute budget. It does exactly three things: **write the reasoning down, force a structured framework to completion, and force self-attack.** The goal is to eliminate the room to be lazy — not to pretend to be smarter.
+
+Four rules that may not be broken:
+
+1. Never converge on the first plausible idea.
+2. Never let "thorough" stay an adjective — every "I considered that" needs a visible artifact (a list, a matrix, an attack record).
+3. Never close with self-congratulation. If the conclusion carries no reservations at all, the attack phase was not done.
+4. **Generating ≠ displaying.** The reasoning process must run to completion, but the complete process does not have to appear in the final reply. Compression is allowed in the **delivery** stage only, never in the **thinking** stage. Substituting "just give the conclusion" for "run the process" is the most serious violation possible — it means this skill never took effect.
+
+Rule 4 is the one most likely to be applied incorrectly. Writing the reasoning down is itself a quality mechanism (later tokens condition on earlier ones), so the process must be generated; but the intermediate artifacts are consumables. What the user wants is the conclusion, the decisive reasons, and the evidence that would change their mind — not a transcript.
+
+## Output contract (declare it in your first line)
+
+The user will not read this file, and should not have to. So state the contract up front and hand over control:
+
+```
+Tier 2 · conclusion first, ~20 lines. Say "expand" for the full chain, or "save" for a file.
+```
+
+Available switches:
+
+| User says | Behaviour |
+|-----------|-----------|
+| "expand", "show the reasoning", "full chain" | Output the complete chain: option space, scoring matrix, per-round attack log, pre-mortem |
+| "save", "save to file", "write it up" | Write the full reasoning to a markdown file and deliver it as an artifact; keep the chat reply compressed |
+| "be brief", "conclusion only", "tl;dr" | Shorter than default (conclusion + 3 lines), while still running the full process |
+
+Switches take effect only when the user explicitly uses them. **Default to compressed, always.**
+
+## Step 0: Check the reasoning budget
+
+The single highest-leverage action in this skill is making sure the model's own thinking budget is not throttled.
+
+Check whether the host platform exposes a reasoning-effort / thinking-budget control — for example `reasoningEffort`, a thinking budget, or an extended-thinking toggle. Typical values range from `minimal` to `max`, and an unset value usually means "platform default".
+
+- If the setting is already at a high level: say nothing, continue.
+- If it is unset or low: tell the user the current level and how to raise it. **Never change a user's configuration without explicit consent.**
+- If the setting cannot be inspected on this platform: skip silently and continue. Do not block the reasoning flow on this step, and do not announce that you are skipping it.
+
+`adapters/workbuddy/check_reasoning_effort.py` is a working reference implementation of this check for one specific platform (WorkBuddy). Treat it as a template for writing your own adapter, not as a dependency.
+
+## Step 1: Lock the problem definition
+
+Internally, write 3-5 sentences covering:
+
+- what the problem actually is (the real need behind the user's literal wording)
+- where the boundary is (what is out of scope)
+- what counts as success (a decidable criterion)
+- known constraints (time, resources, non-negotiables)
+
+Then start immediately. Do not interrogate the user. Only stop to ask if a key ambiguity would send the entire reasoning direction off course — and then ask at most 3 questions in one round.
+
+**Exception:** if the final problem definition diverges materially from the user's literal wording, declare it as a one-line `Assumption:` at delivery. Mis-framing is the most expensive failure mode and must not be hidden.
+
+## Step 2: Choose the tier
+
+| Tier | Use when | Trigger | Delivery budget |
+|------|----------|---------|-----------------|
+| T1 Fast | Problem is clear, stakes are low | User explicitly asks for speed | ~10 lines |
+| T2 Deep | Default | Skill invoked without a stated tier | ~20 lines |
+| T3 Full throttle | Major decisions, high-cost or irreversible | User says "full throttle", "max", "go all the way" | ~30 lines |
+
+Default to **T2** when unspecified. The delivery budget constrains **output length**, not **thinking intensity** — all three tiers must complete steps 3-5 in full.
+
+## Step 3: Diverge (generative techniques)
+
+Run the generative techniques in `references/techniques.md`: first principles + MECE decomposition, and parallel option generation + scoring matrix.
+
+Hard requirements:
+
+- Options must differ **fundamentally**, not be variations of one idea. If two options differ only in parameters or naming, merge them or redo.
+- Every option must state: core mechanism, preconditions, cost, failure mode.
+- Declare evaluation dimensions and weights **before** scoring. Deriving weights backwards from a preferred conclusion is the most common self-deception.
+
+## Step 4: Attack (adversarial techniques)
+
+Run the adversarial techniques in `references/techniques.md`: red team / blue team rounds, and falsification + pre-mortem.
+
+Hard requirements:
+
+- Before attacking, build the leading option up to its strongest form (steelman). Attack that. Attacking a straw man is worthless.
+- Every attack round must produce concrete, decidable defects — not "there may be risks".
+- Record falsified assumptions. If a round falsifies nothing, the attack was too weak — do it again.
+
+## Step 5: Verify external evidence
+
+Whenever the reasoning chain depends on checkable facts — version numbers, API behaviour, prices, dates, statistics, the current state of a codebase — verify them for real: read the file, run the command, search. Never fill in facts from memory.
+
+Abstract reasoning and pure ideation are not required to search.
+
+## Step 6: Deliver
+
+**First, self-check internally.** Verify every item in the checklist in `references/checklist.md`. All items must pass before delivery. The checklist is not shown to the user; report it as a single line.
+
+**Then compress.** Follow the compressed delivery template in `references/checklist.md`.
+
+However short the compression, three categories of information may **never** be dropped:
+
+1. **Falsification condition** — what would make this conclusion wrong. A conclusion without one is not falsifiable, which means the attack phase did not happen.
+2. **Counter-evidence** — anything the attack phase found that points the other way must surface in the risk or falsification line. Hiding counter-evidence is a form of deception.
+3. **The largest risk and its trigger** — not "there is execution risk", but "it breaks when this signal appears".
+
+## Hard floors
+
+Falling short means the work is not finished. **These floors are independent of how many lines you finally output.**
+
+| Check | T1 | T2 | T3 |
+|-------|----|----|----|
+| Distinct options | 2 | 3 | 5 |
+| Attack rounds | 1 | 2 | 3 |
+| Falsified assumptions | 1 | 2 | 3 |
+| External verification | Only where fact-dependent | Required | Required, cross-verified |
+| Checklist | All pass | All pass | All pass |
+
+## Lazy patterns
+
+Any of the following means stop and redo:
+
+- Two options differ only as variants of one idea.
+- The attack round produced only vague "risks".
+- The scoring matrix happens to select the option you leaned toward initially, with no explanation.
+- The conclusion has no statement of what would falsify it.
+- Zero assumptions were falsified across the whole run — that is not rigour, that is theatre.
+- **The delivered answer reads like an intuition that was never tested** — the classic symptom of letting compression steal the thinking. Go back to step 4.
+
+## When not to use this skill
+
+Using it here wastes the user's time and tokens:
+
+- Simple factual lookups with one right answer.
+- Single-step instructions with no trade-off to weigh.
+- Pure formatting or transformation tasks.
+- Questions where the user has already decided and only wants execution.
+
+The floor is 2+ options and at least one attack round. If the question cannot support that, it does not need this skill.
+
+## Resources
+
+- `references/techniques.md` — operating manuals for the four techniques, attack angles, anti-patterns
+- `references/checklist.md` — internal checklist and the three delivery templates
+- `adapters/workbuddy/check_reasoning_effort.py` — reference implementation of the step 0 budget check
+- `examples/` — a worked input → output pair
