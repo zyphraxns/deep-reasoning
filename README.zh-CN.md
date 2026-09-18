@@ -144,4 +144,4 @@ deep-reasoning/
 
 ## 许可
 
-[MIT](LICENSE) © 2026 liamqiu
+[MIT](LICENSE) © 2026 Ziliang Qiu
