@@ -33,7 +33,7 @@ literal wording; otherwise omit this line>
 **Confidence:** <high / medium / low>, mainly because of <source>
 **Falsification condition:** if <observable signal> appears, revisit this conclusion
 
-*Process: 3 options · 2 attack rounds · 2 assumptions falsified · checklist 18/18 passed. Say "expand" for the full chain.*
+*Process: 3 options · 2 attack rounds · 2 assumptions falsified · checklist 26/26 passed. Say "expand" for the full chain.*
 ```
 
 ### T1 fast (~10 lines)
@@ -42,7 +42,7 @@ Keep: recommendation, 2 reasons, largest risk with trigger, falsification condit
 
 ### T3 full throttle (~30 lines)
 
-Everything in T2, plus: 4-5 reasons, the runner-up and why it lost (1 line), the pre-mortem's leading cause of death, and one line naming the key falsified assumption. The process line becomes: `5 options · 3 attack rounds · 4 cross-verifications · 3 assumptions falsified · checklist 18/18 passed`.
+Everything in T2, plus: 4-5 reasons, the runner-up and why it lost (1 line), the pre-mortem's leading cause of death, and one line naming the key falsified assumption. The process line becomes: `5 options · 3 attack rounds · 4 cross-verifications · 3 assumptions falsified · checklist 26/26 passed`.
 
 ### "Be brief" mode
 
@@ -59,6 +59,8 @@ The last line of every compressed delivery carries book-keeping evidence:
 ```
 
 This line is a public deterrent aimed at the model itself: published numbers mean a skipped attack phase is visible immediately. Never omit it. Never replace it with a vague phrase such as "fully analysed".
+
+The checklist count must equal the number of checkboxes in this file (currently 26: divergence 6, attack 6, evidence 3, delivery 5, laziness review 6). When items are added or removed here, update every occurrence of the count — a self-check number that cannot be reproduced from the file is worse than no number.
 
 ---
 

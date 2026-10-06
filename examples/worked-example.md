@@ -48,7 +48,7 @@ E exists because first-principles decomposition asked whether repo layout was a 
 **推翻条件**：若实测共享代码占比 > 15%，或跨仓库改动频率 > 每周 5 次，
 则应直接走 B 而非 C
 
-*过程：5 方案 · 3 轮对抗 · 交叉验证 4 处 · 证伪假设 3 条 · 自检 18/18 通过。说「展开」查看完整推理。*
+*过程：5 方案 · 3 轮对抗 · 交叉验证 4 处 · 证伪假设 3 条 · 自检 26/26 通过。说「展开」查看完整推理。*
 ```
 
 ## What the three falsified assumptions were

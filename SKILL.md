@@ -95,7 +95,7 @@ Hard requirements:
 
 Whenever the reasoning chain depends on checkable facts — version numbers, API behaviour, prices, dates, statistics, the current state of a codebase — verify them for real: read the file, run the command, search. Never fill in facts from memory.
 
-Abstract reasoning and pure ideation are not required to search.
+Abstract reasoning and pure ideation are exempt — but only when the conclusion contains no externally checkable claims and does not depend materially on real-world state. If it does, verification is mandatory regardless of how abstract the path to it was.
 
 ## Step 6: Deliver
 
@@ -118,7 +118,7 @@ Falling short means the work is not finished. **These floors are independent of 
 | Distinct options | 2 | 3 | 5 |
 | Attack rounds | 1 | 2 | 3 |
 | Falsified assumptions | 1 | 2 | 3 |
-| External verification | Only where fact-dependent | Required | Required, cross-verified |
+| External verification | Only where checkable claims exist | Where checkable claims exist | Same, plus cross-verification |
 | Checklist | All pass | All pass | All pass |
 
 ## Lazy patterns

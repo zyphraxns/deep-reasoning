@@ -58,7 +58,7 @@ Assumption: <only when the framing diverges from what you asked>
 **Confidence:** medium, mainly because of ...
 **Falsification condition:** if <signal> appears, revisit
 
-*Process: 3 options · 2 attack rounds · 2 assumptions falsified · checklist 18/18 passed. Say "expand" for the full chain.*
+*Process: 3 options · 2 attack rounds · 2 assumptions falsified · checklist 26/26 passed. Say "expand" for the full chain.*
 ```
 
 Three switches, always available:
