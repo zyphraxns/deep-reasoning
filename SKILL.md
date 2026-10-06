@@ -26,6 +26,8 @@ The user will not read this file, and should not have to. So state the contract 
 Tier 2 · conclusion first, ~20 lines. Say "expand" for the full chain, or "save" for a file.
 ```
 
+**Print this banner only when the skill actually applies.** If the skill is declining to apply, answer the question directly and do not print a contract for a process that is not running.
+
 Available switches:
 
 | User says | Behaviour |
@@ -97,6 +99,10 @@ Whenever the reasoning chain depends on checkable facts — version numbers, API
 
 Abstract reasoning and pure ideation are exempt — but only when the conclusion contains no externally checkable claims and does not depend materially on real-world state. If it does, verification is mandatory regardless of how abstract the path to it was.
 
+**Scope: verify the claims the conclusion depends on.** Incidental claims are optional. Running benchmarks to debunk a performance remark the user never asked about is over-verification, and it costs the user time they did not budget. If a claim does not appear in the conclusion, in a risk, or in a falsification condition, leave it alone.
+
+**Cite artifacts, not conclusions.** Name the script, the file and line, the URL. Where the recommendation depends on a number, state how it was measured and whether it is reproducible; if it is not, say `not independently checkable` rather than implying otherwise. Both arms of an eval run produced precise numbers that did not survive re-measurement — verification reduces confabulation, it does not eliminate it.
+
 ## Step 6: Deliver
 
 **First, self-check internally.** Verify every item in the checklist in `references/checklist.md`. All items must pass before delivery. The checklist is not shown to the user; report it as a single line.
@@ -108,7 +114,7 @@ However short the compression, three categories of information may **never** be 
 1. **Falsification condition** — what would make this conclusion wrong. A conclusion without one is not falsifiable, which means the attack phase did not happen.
 2. **Counter-evidence** — anything the attack phase found that points the other way must surface in the risk or falsification line. Hiding counter-evidence is a form of deception.
 3. **The largest risk and its trigger** — not "there is execution risk", but "it breaks when this signal appears".
-4. **Verification status** — what was actually checked and how: "ran the snippet", "read src/x.py:40", or "nothing checkable in this conclusion". A count in the process line says how many checks ran; this line says which.
+4. **Verification status** — what was actually checked, how, and the artifact that proves it: a script path, a file and line, a URL. Or "nothing checkable in this conclusion". A count in the process line says how many checks ran; this line says which.
 
 Expanded mode replays the artifacts actually written down during the run — the option table, the matrix, the attack log. If something was not written while it happened, say so and show what exists. Never reconstruct a complete-looking chain after the fact: a post-hoc explanation is not a record.
 
@@ -147,6 +153,8 @@ Using it here wastes the user's time and tokens:
 - **Open-ended creative work with no trade-off** (naming, ideation, concept generation). Diverge and select; scale the attack phase back rather than running red team and pre-mortem on a naming exercise.
 
 The floor is 2+ options and at least one attack round. If the question cannot support that, it does not need this skill.
+
+**Declining is a decision, not a halfway state.** When the skill does not apply, answer the question and stop: one line for a one-line question. Do not enumerate alternative implementations, do not add caveats nobody asked for, and do not explain at length why the skill was skipped. In an eval, a model that correctly identified a trivial task and then compared four implementations anyway scored worse than the baseline that simply answered.
 
 ## Resources
 

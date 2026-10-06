@@ -74,6 +74,8 @@ Three things may never be compressed away: the falsification condition, any coun
 
 A fourth line is mandatory even when the answer is short: `Verified:`. In the first eval pass, checking one performance claim turned a confident yes into a conditional answer — and nothing in the output would have revealed that anything had been checked. A count in the process line says how many checks ran; the `Verified:` line says which.
 
+The `Process:` line is printed **only when an artifact the user can inspect sits behind it**. It was the most common ritual found in testing: a claim about work, in the one mode that deliberately shows no work. A reader must not be left unable to tell a model that ran four attack rounds from one that typed the sentence.
+
 ## Install
 
 Copy the `deep-reasoning` folder into your agent's skills directory. The folder name must stay `deep-reasoning` and `SKILL.md` must sit at its root.

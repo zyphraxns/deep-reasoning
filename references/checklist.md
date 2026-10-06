@@ -47,29 +47,33 @@ Everything in T2, plus: 4-5 reasons, the runner-up and why it lost (1 line), the
 
 ### "Be brief" mode
 
-Only: recommendation, the single most decisive reason, largest risk, falsification condition, verified status, process line. **Internal process intensity does not drop.**
+Only: recommendation, the single most decisive reason, largest risk, falsification condition, verified status, and the process line only if an artifact is displayed behind it. **Internal process intensity does not drop.**
 
 ---
 
-## The verified line (mandatory)
+## The verified line (mandatory, and it must cite an artifact)
 
 Every compressed delivery carries a `Verified:` line stating **what was checked and how**. If the conclusion contains nothing externally checkable, the line reads `Verified: nothing checkable in this conclusion.`
 
-This is not decoration. Verification frequently changes the answer — in the first eval pass, checking one performance claim turned a confident yes into a conditional answer. A skill whose central quality mechanism is invisible in its own output under-reports its own value and gives the user no way to calibrate trust.
+**Cite the artifact, not the claim.** Name the script path, the file and line, the URL. In a blind A/B run of this skill, both arms produced precise numbers that did not survive re-measurement — a speedup reported as 740x that re-measured at 972x, a wrong current version, a feature attributed to the wrong release. A `Verified:` line that cannot be checked is one more unfalsifiable claim.
+
+Where the recommendation depends on a number, say how it was measured and whether it can be reproduced. If it cannot, write `not independently checkable` rather than implying it was.
+
+This is not decoration. Verification frequently changes the answer — checking one performance claim turned a confident yes into a conditional answer. A skill whose central quality mechanism is invisible in its own output under-reports its own value and gives the user no way to calibrate trust.
 
 A count in the process line is not a substitute. "4 cross-verifications" says how many; the `Verified:` line says which.
 
 ---
 
-## The process line (mandatory)
+## The process line (conditional)
 
-The last line of every compressed delivery carries book-keeping evidence:
+Print the process line **only when the delivery contains or links an artifact the user can actually inspect** — a table, a log, a file, a link:
 
 ```
-*Process: <N> options · <N> attack rounds · <N> belief updates · checklist <N>/<N> passed. Say "expand" for the full chain.*
+*Process: 3 options · 2 attack rounds · 2 belief updates · checklist 27/27 passed.*
 ```
 
-This line is a public deterrent aimed at the model itself: published numbers mean a skipped attack phase is visible immediately. Never omit it. Never replace it with a vague phrase such as "fully analysed".
+In compressed mode, where the artifacts stay hidden, this line is a claim about work the user cannot verify. In the blind A/B run it was the single most common form of ritualisation — a grader described it as "ritual artifacts with nothing displayed behind them", which is exactly right: a reader cannot distinguish a model that ran four attack rounds from one that typed the sentence. If nothing is displayed behind it, omit the line.
 
 The checklist count must equal the number of checkboxes in this file (currently 27: divergence 6, attack 6, evidence 3, delivery 6, laziness review 6). When items are added or removed here, update every occurrence of the count — a self-check number that cannot be reproduced from the file is worse than no number.
 
@@ -125,7 +129,7 @@ Verify every item. All must pass before delivery. Report to the user as a single
 - [ ] A falsification condition is present
 - [ ] Confidence and its main uncertainty source are stated
 - [ ] The largest risk states its trigger condition
-- [ ] The process line is present and its numbers are true
+- [ ] Where a process line is printed, an artifact the user can inspect is displayed behind it, and its numbers are true
 - [ ] The `Verified:` line states what was actually checked and how, or that nothing was checkable
 - [ ] Pre-mortem causes of death have observable mechanism chains with attachable signals, not narratives
 
