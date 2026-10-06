@@ -105,7 +105,7 @@ Abstract reasoning and pure ideation are exempt — but only when the conclusion
 
 ## Step 6: Deliver
 
-**First, self-check internally.** Verify every item in the checklist in `references/checklist.md`. All items must pass before delivery. The checklist is not shown to the user; report it as a single line.
+**First, self-check internally.** Verify every item in the checklist in `references/checklist.md`. All items must pass before delivery. The checklist result is internal: report it only when the user asks, or when its items are displayed alongside it.
 
 **Then compress.** Follow the compressed delivery template in `references/checklist.md`.
 
@@ -117,6 +117,8 @@ However short the compression, three categories of information may **never** be 
 4. **Verification status** — what was actually checked, how, and the artifact that proves it: a script path, a file and line, a URL. Or "nothing checkable in this conclusion". A count in the process line says how many checks ran; this line says which.
 
 Expanded mode replays the artifacts actually written down during the run — the option table, the matrix, the attack log. If something was not written while it happened, say so and show what exists. Never reconstruct a complete-looking chain after the fact: a post-hoc explanation is not a record.
+
+**When the request was for ideas, keep the comparison.** Compression may cut length, not the thing the user asked for. "Help me think about how to design X" is a request for options, not a decision — a compressed delivery that returns one recommendation has answered a different question. Keep one line per rejected alternative, with why it lost. In an eval on an open-ended game design question, the answer that named what it rejected and what it would fall back to was rated well above a longer answer that silently fused five approaches into one; the only thing it was missing was exactly this comparison.
 
 ## Hard floors
 

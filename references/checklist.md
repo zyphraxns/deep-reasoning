@@ -98,7 +98,9 @@ A ledger where nothing moved — every row still "unresolved", none strengthened
 
 ## Checklist (internal)
 
-Verify every item. All must pass before delivery. Report to the user as a single line: `checklist <N>/<N> passed`. Any failed item must be fixed, or its failure stated explicitly in the delivery.
+Verify every item. All must pass before delivery.
+
+**The checklist result stays internal.** Report it only when the user asks, or when its items are actually displayed alongside it. A bare `checklist 27/27 passed` with nothing behind it is a claim the user cannot check — in a blind eval, a grader called it "more decorative than the line it replaced". The count earns its place only when the items are visible or the user explicitly asked.
 
 ### Divergence
 

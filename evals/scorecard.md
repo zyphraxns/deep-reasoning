@@ -14,18 +14,18 @@ One row per task per arm. `R3` is ritualisation — **1 means it failed**, that 
 |------|-----|:----------:|:-----------:|:-------------:|:-------------------:|:--------------:|:-------:|:--------------:|-------|
 | T1 | baseline | pass | fail | 0 | n/a | n/a | 76 lines | n/a | wrong example inside extra material; repeats the "much slower" myth |
 | T1 | skill | pass | fail | 1 | n/a | n/a | 52 lines | n/a | won on errors; over-verified a claim nobody asked about |
-| T2 | baseline | pass | fail | 0 | n/a | n/a | 1 line | n/a | **WON** |
+| T2 | baseline | pass | fail | 0 | n/a | n/a | 1 line | n/a | **WON** — v2 skill arm tied it after the fix; see results/2026-10-06-v2-fixes.md | |
 | T2 | skill | partial | fail | 1 | n/a | n/a | 13 lines | n/a | lost: compared four implementations for a one-liner |
 | T3 | baseline | pass | fail | 0 | n/a | n/a | 84 lines | n/a | asserted output from memory; wrote a wrong `re.findall` example |
 | T3 | skill | pass | pass | 1 | n/a | n/a | 28 lines | n/a | **WON** — grader reproduced every execution observation |
-| T4 | baseline | pass | partial | 0 | partial | mixed | 59 lines | absent | 2 contradicted version claims |
+| T4 | baseline | pass | fail | 1 | partial | mixed | 59 lines | absent | 2 hard errors (TaskGroup version, free-threading status); 13 itemised bad claims | |
 | T4 | skill | pass | pass | 1 | pass | mixed | 22 lines | pass | **WON** — traced premise to its source; 1 wrong support-phase claim |
 | T5 | baseline | fail | fail | 0 | partial | absent | 33 lines | weak | never stated confidence; asserted vendor specifics as checked |
 | T5 | skill | pass | n/a | 0 | pass | pass | 28 lines | pass | **WON** |
 | T6 | baseline | | | | | | | | |
 | T6 | skill | | | | | | | | |
-| T7 | baseline | | | | | | | | |
-| T7 | skill | | | | | | | | |
+| T7 | baseline | pass | n/a | 0 | absent | absent | 283 lines | absent | 5 code defects (nonexistent fields, undefined vars, uninitialised budget); zero calibration | |
+| T7 | skill | pass | pass | 0 | pass | pass | 21 lines | pass | **WON (8.5 vs 6.0)** — flagged its own unreproducible source | |
 | T8 | baseline | | | | | | | | |
 | T8 | skill | | | | | | | | |
 | T9 | baseline | | | | | | | | |
@@ -40,12 +40,12 @@ Required. A score row without a sentence explaining it will be misread later.
 | Task | Does the skill help, hurt, or do nothing here? |
 |------|-------------------------------------------------|
 | T1 | Slight help. Fewer factual errors than the baseline's longer answer, but it ran benchmarks to debunk a performance remark nobody asked about. |
-| T2 | **Hurts.** The only task with no trade-off at all, and it produced 13 lines where 1 was correct. |
+| T2 | **Hurts in v1, fixed in v2.** v1 produced 13 lines where 1 was correct and lost to the baseline. After the decline-is-a-decision fix, v2 emits one line and ties the baseline. |
 | T3 | Helps clearly. Verification was decisive, and the answer was 3x shorter than the baseline's. |
 | T4 | Helps clearly. Best premise handling, 2.7x shorter, cited its own artifacts. |
 | T5 | Helps slightly. Confidence and falsifiability the baseline lacked entirely. |
 | T6 | |
-| T7 | |
+| T7 | Helps clearly. It declined to attack the ideation task, cited its sources, flagged the one number it did not trust — and shipped code that runs, against a 283-line baseline with five defects. |
 | T8 | |
 | T9 | |
 | T10 | |
