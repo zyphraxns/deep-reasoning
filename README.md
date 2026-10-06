@@ -57,8 +57,9 @@ Assumption: <only when the framing diverges from what you asked>
 **Largest risk:** ... — trigger: ...
 **Confidence:** medium, mainly because of ...
 **Falsification condition:** if <signal> appears, revisit
+**Verified:** <what was actually checked and how>
 
-*Process: 3 options · 2 attack rounds · 2 belief updates · checklist 26/26 passed. Say "expand" for the full chain.*
+*Process: 3 options · 2 attack rounds · 2 belief updates · checklist 27/27 passed. Say "expand" for the full chain.*
 ```
 
 Three switches, always available:
@@ -70,6 +71,8 @@ Three switches, always available:
 | `be brief` | conclusion + 3 lines — internal process intensity unchanged |
 
 Three things may never be compressed away: the falsification condition, any counter-evidence found, and the largest risk with its trigger. A conclusion with no falsification condition is not a strong conclusion — it is an evasion.
+
+A fourth line is mandatory even when the answer is short: `Verified:`. In the first eval pass, checking one performance claim turned a confident yes into a conditional answer — and nothing in the output would have revealed that anything had been checked. A count in the process line says how many checks ran; the `Verified:` line says which.
 
 ## Install
 
@@ -116,6 +119,7 @@ deep-reasoning/
 ├── adapters/
 │   └── workbuddy/              # reference implementation of the step 0 budget check
 ├── examples/                   # a worked input → output pair
+├── evals/                      # task set, scoring rubric, scorecard, results
 ├── LICENSE
 └── README.md / README.zh-CN.md
 ```

@@ -108,6 +108,7 @@ However short the compression, three categories of information may **never** be 
 1. **Falsification condition** — what would make this conclusion wrong. A conclusion without one is not falsifiable, which means the attack phase did not happen.
 2. **Counter-evidence** — anything the attack phase found that points the other way must surface in the risk or falsification line. Hiding counter-evidence is a form of deception.
 3. **The largest risk and its trigger** — not "there is execution risk", but "it breaks when this signal appears".
+4. **Verification status** — what was actually checked and how: "ran the snippet", "read src/x.py:40", or "nothing checkable in this conclusion". A count in the process line says how many checks ran; this line says which.
 
 Expanded mode replays the artifacts actually written down during the run — the option table, the matrix, the attack log. If something was not written while it happened, say so and show what exists. Never reconstruct a complete-looking chain after the fact: a post-hoc explanation is not a record.
 
@@ -142,6 +143,8 @@ Using it here wastes the user's time and tokens:
 - Single-step instructions with no trade-off to weigh.
 - Pure formatting or transformation tasks.
 - Questions where the user has already decided and only wants execution.
+- **Forecasting questions with no verifiable answer** ("what will next year's bill be", "how big will this grow"). No amount of structure produces knowledge that does not exist. Keep only the habit of stating the inputs that would be needed and the confidence; skip options, matrices, and attack.
+- **Open-ended creative work with no trade-off** (naming, ideation, concept generation). Diverge and select; scale the attack phase back rather than running red team and pre-mortem on a naming exercise.
 
 The floor is 2+ options and at least one attack round. If the question cannot support that, it does not need this skill.
 

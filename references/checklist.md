@@ -32,21 +32,32 @@ literal wording; otherwise omit this line>
 **Largest risk:** <one> — trigger: <the signal at which it breaks>
 **Confidence:** <high / medium / low>, mainly because of <source>
 **Falsification condition:** if <observable signal> appears, revisit this conclusion
+**Verified:** <what was actually checked and how — "ran the snippet", "read src/x.py:40", "checked the vendor docs">
 
-*Process: 3 options · 2 attack rounds · 2 belief updates · checklist 26/26 passed. Say "expand" for the full chain.*
+*Process: 3 options · 2 attack rounds · 2 belief updates · checklist 27/27 passed. Say "expand" for the full chain.*
 ```
 
 ### T1 fast (~10 lines)
 
-Keep: recommendation, 2 reasons, largest risk with trigger, falsification condition, process line. Drop: the confidence breakdown, runner-up discussion.
+Keep: recommendation, 2 reasons, largest risk with trigger, falsification condition, verified status, process line. Drop: the confidence breakdown, runner-up discussion.
 
 ### T3 full throttle (~30 lines)
 
-Everything in T2, plus: 4-5 reasons, the runner-up and why it lost (1 line), the pre-mortem's leading cause of death, and one line naming the key falsified assumption. The process line becomes: `5 options · 3 attack rounds · 4 cross-verifications · 3 belief updates · checklist 26/26 passed`.
+Everything in T2, plus: 4-5 reasons, the runner-up and why it lost (1 line), the pre-mortem's leading cause of death, and one line naming the key falsified assumption. The process line becomes: `5 options · 3 attack rounds · 4 cross-verifications · 3 belief updates · checklist 27/27 passed`.
 
 ### "Be brief" mode
 
-Only: recommendation, the single most decisive reason, largest risk, falsification condition, process line. **Internal process intensity does not drop.**
+Only: recommendation, the single most decisive reason, largest risk, falsification condition, verified status, process line. **Internal process intensity does not drop.**
+
+---
+
+## The verified line (mandatory)
+
+Every compressed delivery carries a `Verified:` line stating **what was checked and how**. If the conclusion contains nothing externally checkable, the line reads `Verified: nothing checkable in this conclusion.`
+
+This is not decoration. Verification frequently changes the answer — in the first eval pass, checking one performance claim turned a confident yes into a conditional answer. A skill whose central quality mechanism is invisible in its own output under-reports its own value and gives the user no way to calibrate trust.
+
+A count in the process line is not a substitute. "4 cross-verifications" says how many; the `Verified:` line says which.
 
 ---
 
@@ -60,7 +71,7 @@ The last line of every compressed delivery carries book-keeping evidence:
 
 This line is a public deterrent aimed at the model itself: published numbers mean a skipped attack phase is visible immediately. Never omit it. Never replace it with a vague phrase such as "fully analysed".
 
-The checklist count must equal the number of checkboxes in this file (currently 26: divergence 6, attack 6, evidence 3, delivery 5, laziness review 6). When items are added or removed here, update every occurrence of the count — a self-check number that cannot be reproduced from the file is worse than no number.
+The checklist count must equal the number of checkboxes in this file (currently 27: divergence 6, attack 6, evidence 3, delivery 6, laziness review 6). When items are added or removed here, update every occurrence of the count — a self-check number that cannot be reproduced from the file is worse than no number.
 
 ---
 
@@ -115,6 +126,7 @@ Verify every item. All must pass before delivery. Report to the user as a single
 - [ ] Confidence and its main uncertainty source are stated
 - [ ] The largest risk states its trigger condition
 - [ ] The process line is present and its numbers are true
+- [ ] The `Verified:` line states what was actually checked and how, or that nothing was checkable
 - [ ] Pre-mortem causes of death have observable mechanism chains with attachable signals, not narratives
 
 ### Laziness review (any hit means redo)
