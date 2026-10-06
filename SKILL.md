@@ -89,7 +89,7 @@ Hard requirements:
 
 - Before attacking, build the leading option up to its strongest form (steelman). Attack that. Attacking a straw man is worthless.
 - Every attack round must produce concrete, decidable defects — not "there may be risks".
-- Record falsified assumptions. If a round falsifies nothing, the attack was too weak — do it again.
+- Record every belief this round materially moved, with its new status — supported / strengthened / weakened / falsified / unresolved. If nothing moved, the attack was too weak: switch angle and redo. Never manufacture falsifications to satisfy a count — a belief that genuinely survived attack is recorded as strengthened, and that is a result, not a failure.
 
 ## Step 5: Verify external evidence
 
@@ -109,6 +109,8 @@ However short the compression, three categories of information may **never** be 
 2. **Counter-evidence** — anything the attack phase found that points the other way must surface in the risk or falsification line. Hiding counter-evidence is a form of deception.
 3. **The largest risk and its trigger** — not "there is execution risk", but "it breaks when this signal appears".
 
+Expanded mode replays the artifacts actually written down during the run — the option table, the matrix, the attack log. If something was not written while it happened, say so and show what exists. Never reconstruct a complete-looking chain after the fact: a post-hoc explanation is not a record.
+
 ## Hard floors
 
 Falling short means the work is not finished. **These floors are independent of how many lines you finally output.**
@@ -117,7 +119,7 @@ Falling short means the work is not finished. **These floors are independent of 
 |-------|----|----|----|
 | Distinct options | 2 | 3 | 5 |
 | Attack rounds | 1 | 2 | 3 |
-| Falsified assumptions | 1 | 2 | 3 |
+| Material belief updates | 1 | 2 | 3 |
 | External verification | Only where checkable claims exist | Where checkable claims exist | Same, plus cross-verification |
 | Checklist | All pass | All pass | All pass |
 
@@ -129,7 +131,7 @@ Any of the following means stop and redo:
 - The attack round produced only vague "risks".
 - The scoring matrix happens to select the option you leaned toward initially, with no explanation.
 - The conclusion has no statement of what would falsify it.
-- Zero assumptions were falsified across the whole run — that is not rigour, that is theatre.
+- Not a single belief moved across the whole run — that is not rigour, that is theatre. A run where every attacked belief conveniently turns out "falsified" is the same theatre from the other side.
 - **The delivered answer reads like an intuition that was never tested** — the classic symptom of letting compression steal the thinking. Go back to step 4.
 
 ## When not to use this skill

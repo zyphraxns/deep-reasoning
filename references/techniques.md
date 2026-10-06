@@ -60,7 +60,7 @@ Generative techniques answer "what else could be true"; adversarial techniques a
 1. **Steelman.** Build the option under attack up to its strongest form — supply the preconditions it deserves, grant it its most favourable assumptions, implement it the best way it could be implemented. Attacking a weak version proves nothing.
 2. **Red team.** Hunt for defects. Each defect must state: trigger condition, severity, and the basis for its probability estimate. "There may be compatibility risks" is not a defect — it cannot be adjudicated.
 3. **Blue team.** For each defect, either give a fix or argue explicitly that it cannot be fixed. Unfixable defects go straight into the risk section of the conclusion.
-4. Record which assumptions this round falsified — premises believed to hold that in fact do not.
+4. Record every belief this round materially moved, with its new status: supported, strengthened, weakened, falsified, or unresolved. A status change needs a stated reason. Do not manufacture falsifications to satisfy a count — a belief that survived a real attack is recorded as strengthened, and that is a result, not a failure.
 5. Repeat for the required number of rounds (see hard floors), each round attacking the previously patched version.
 6. If a round finds zero defects and falsifies zero assumptions, the attack was too weak. Switch angle and redo — do not record it as a pass.
 
@@ -72,6 +72,11 @@ Generative techniques answer "what else could be true"; adversarial techniques a
 - Implementation failure: what happens when people do not execute as designed?
 - Time: does it still hold in six months, in three years?
 - Inversion: if you wanted this option to fail, how would you guarantee it?
+- Evidence quality: does the supporting evidence actually support the claim — and do the sources trace back to a single origin? Four articles citing one press release are one source, not four.
+- Base rates: what do historical rates say, and is this case genuinely different or just being treated as special?
+- Incentives: does anyone involved benefit from this looking true — vendors, advocates, the model itself?
+- Measurement: does the metric being cited actually measure the thing that matters?
+- Goodhart: once people know which number is being watched, will they optimise the number instead of the goal?
 
 **Anti-patterns:**
 
@@ -89,7 +94,7 @@ Generative techniques answer "what else could be true"; adversarial techniques a
 
 1. **Actively falsify.** Write down explicitly: "if my conclusion is wrong, what is the most likely reason?" Then go looking for that evidence. When counter-evidence is found, present it as found — never soften it.
 2. **Weigh counter-evidence.** Deliberately list evidence for and against, then compare their **quality** — source reliability, sample size, recency — not just their quantity.
-3. **Pre-mortem.** Assume you are in the future and the option has failed completely. Work backwards for five minutes to find why. Write 3-5 specific causes of death, each with a full causal chain. "Poor execution" is not a cause of death, it is a symptom.
+3. **Pre-mortem.** Assume you are in the future and the option has failed completely. Work backwards for five minutes to find why. Write 3-5 specific causes of death, each following the chain: cause → observable mechanism → intermediate signal → failure condition → consequence. A chain you cannot attach a signal to is a narrative, not a cause. "Poor execution" is a symptom, not a cause of death.
 4. **Falsification condition.** State explicitly: "if signal X appears, this conclusion should be overturned." If you cannot write one, the conclusion is not falsifiable — which means there is no conclusion.
 5. **Confidence statement.** Attach a confidence level (high / medium / low) and name the main source of uncertainty.
 

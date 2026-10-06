@@ -15,7 +15,7 @@ What a skill can do is remove the room to be lazy:
 - make reasoning **visible**, so it cannot be skipped silently
 - force a **structured framework** to completion instead of stopping at the first idea
 - force **self-attack**, so the model cannot close with self-congratulation
-- publish **counts** (options generated, attack rounds, assumptions falsified) so a skipped phase is visible
+- publish **counts** (options generated, attack rounds, beliefs moved) so a skipped phase is visible
 
 If you want the compute ceiling raised, use your platform's reasoning-effort setting. Step 0 of this skill reminds you to check it. That is the only thing here that changes the ceiling, and it is honest about being the only thing.
 
@@ -39,7 +39,7 @@ Each tier carries hard floors. Falling short means the work is not finished:
 |-------|---------|---------|------------------|
 | Distinct options | 2 | 3 | 5 |
 | Attack rounds | 1 | 2 | 3 |
-| Falsified assumptions | 1 | 2 | 3 |
+| Material belief updates | 1 | 2 | 3 |
 | External verification | where fact-dependent | required | required, cross-verified |
 
 ## Why the output is short
@@ -58,7 +58,7 @@ Assumption: <only when the framing diverges from what you asked>
 **Confidence:** medium, mainly because of ...
 **Falsification condition:** if <signal> appears, revisit
 
-*Process: 3 options · 2 attack rounds · 2 assumptions falsified · checklist 26/26 passed. Say "expand" for the full chain.*
+*Process: 3 options · 2 attack rounds · 2 belief updates · checklist 26/26 passed. Say "expand" for the full chain.*
 ```
 
 Three switches, always available:

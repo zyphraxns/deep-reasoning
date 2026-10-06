@@ -33,7 +33,7 @@ literal wording; otherwise omit this line>
 **Confidence:** <high / medium / low>, mainly because of <source>
 **Falsification condition:** if <observable signal> appears, revisit this conclusion
 
-*Process: 3 options · 2 attack rounds · 2 assumptions falsified · checklist 26/26 passed. Say "expand" for the full chain.*
+*Process: 3 options · 2 attack rounds · 2 belief updates · checklist 26/26 passed. Say "expand" for the full chain.*
 ```
 
 ### T1 fast (~10 lines)
@@ -42,7 +42,7 @@ Keep: recommendation, 2 reasons, largest risk with trigger, falsification condit
 
 ### T3 full throttle (~30 lines)
 
-Everything in T2, plus: 4-5 reasons, the runner-up and why it lost (1 line), the pre-mortem's leading cause of death, and one line naming the key falsified assumption. The process line becomes: `5 options · 3 attack rounds · 4 cross-verifications · 3 assumptions falsified · checklist 26/26 passed`.
+Everything in T2, plus: 4-5 reasons, the runner-up and why it lost (1 line), the pre-mortem's leading cause of death, and one line naming the key falsified assumption. The process line becomes: `5 options · 3 attack rounds · 4 cross-verifications · 3 belief updates · checklist 26/26 passed`.
 
 ### "Be brief" mode
 
@@ -55,7 +55,7 @@ Only: recommendation, the single most decisive reason, largest risk, falsificati
 The last line of every compressed delivery carries book-keeping evidence:
 
 ```
-*Process: <N> options · <N> attack rounds · <N> assumptions falsified · checklist <N>/<N> passed. Say "expand" for the full chain.*
+*Process: <N> options · <N> attack rounds · <N> belief updates · checklist <N>/<N> passed. Say "expand" for the full chain.*
 ```
 
 This line is a public deterrent aimed at the model itself: published numbers mean a skipped attack phase is visible immediately. Never omit it. Never replace it with a vague phrase such as "fully analysed".
@@ -66,18 +66,18 @@ The checklist count must equal the number of checkboxes in this file (currently 
 
 ## Expanded mode template
 
-Only on request. This is the reasoning transcript and it is allowed to be long — the user asked for it.
+Only on request. This section replays the artifacts actually written down during the run — it is allowed to be long, the user asked for it. If a step was not written while it happened, say so and show what exists; never reconstruct a complete-looking record after the fact.
 
 1. **Problem definition** — 3-5 sentences: substance, boundary, success criterion, constraints
 2. **Option space** — table with columns Option / Core mechanism / Preconditions / Cost / Failure mode
 3. **Scoring matrix** — dimensions and weights first (with justification), then scores, then a weight sensitivity analysis (which weight would flip the ranking)
-4. **Attack log** — per round: version attacked → red team defects (trigger / severity / probability basis) → blue team patches (with cost) → assumptions falsified this round
-5. **Falsified assumptions** — table with columns Assumption / Why it fails / Impact
-6. **Pre-mortem** — assume the option failed; 3-5 specific causes of death, each with a full causal chain
+4. **Attack log** — per round: version attacked → red team defects (trigger / severity / probability basis) → blue team patches (with cost) → belief updates this round (with status)
+5. **Belief ledger** — table with columns Assumption / Status before / Evidence found / Status after / Impact. Statuses: supported, strengthened, weakened, falsified, unresolved
+6. **Pre-mortem** — assume the option failed; 3-5 specific causes of death, each following cause → observable mechanism → intermediate signal → failure condition → consequence
 7. **Verification log** — what was checked, the source, the finding
 8. **Checklist result** — the full ticked table
 
-An empty falsified-assumptions table means the attack phase did not happen. Redo it.
+A ledger where nothing moved — every row still "unresolved", none strengthened or weakened — means the attack phase did not happen. Redo it. A ledger where every row is "falsified" is just as suspect: real attacks strengthen some beliefs.
 
 ---
 
@@ -101,7 +101,7 @@ Verify every item. All must pass before delivery. Report to the user as a single
 - [ ] Every blue-team patch states its cost
 - [ ] Attack rounds meet the hard floor
 - [ ] At least 3 different attack angles were used
-- [ ] Falsified assumptions meet the hard floor
+- [ ] Belief updates meet the hard floor, each recorded with a status (supported / strengthened / weakened / falsified / unresolved) and a stated reason
 
 ### Evidence
 
@@ -115,7 +115,7 @@ Verify every item. All must pass before delivery. Report to the user as a single
 - [ ] Confidence and its main uncertainty source are stated
 - [ ] The largest risk states its trigger condition
 - [ ] The process line is present and its numbers are true
-- [ ] Pre-mortem causes of death have full causal chains, not "poor execution"
+- [ ] Pre-mortem causes of death have observable mechanism chains with attachable signals, not narratives
 
 ### Laziness review (any hit means redo)
 

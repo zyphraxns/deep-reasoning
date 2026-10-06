@@ -10,7 +10,7 @@ A simulated run, to show what the skill actually changes. The question is delibe
 
 ## What the skill forces internally
 
-Five options, three attack rounds, three falsified assumptions, cross-verified facts. The user never sees most of it.
+Five options, three attack rounds, three material belief updates, cross-verified facts. The user never sees most of it.
 
 The five options, and why they count as five rather than one idea wearing five hats:
 
@@ -48,20 +48,20 @@ E exists because first-principles decomposition asked whether repo layout was a 
 **推翻条件**：若实测共享代码占比 > 15%，或跨仓库改动频率 > 每周 5 次，
 则应直接走 B 而非 C
 
-*过程：5 方案 · 3 轮对抗 · 交叉验证 4 处 · 证伪假设 3 条 · 自检 26/26 通过。说「展开」查看完整推理。*
+*过程：5 方案 · 3 轮对抗 · 交叉验证 4 处 · 信念更新 3 条 · 自检 26/26 通过。说「展开」查看完整推理。*
 ```
 
-## What the three falsified assumptions were
+## What the three material belief updates were
 
-The compressed output shows only one of them. Internally all three were recorded:
+The compressed output shows only one of them. Internally all three were recorded with their status — in this run all three landed as **falsified**, because each was settled by measurement rather than argument. In a live run, expect a mix: strengthened and weakened entries are the normal case, and a ledger that is all one status deserves suspicion.
 
-| Assumption | Why it fails | Impact |
-|------------|--------------|--------|
-| "Merging repos reduces cross-repo coordination" | Most of that benefit comes from shared CI, which is achievable without merging | Removes the main argument for A |
-| "The 6 repos share a lot of code" | Measured: 4.2%, concentrated in 2 packages | Reframes the problem as a 2-package problem |
-| "Team growth makes polyrepo version conflicts inevitable" | 3 conflicts in 12 months; growth is gradual, not a cliff | Removes the urgency argument |
+| Assumption | Status | Why | Impact |
+|------------|--------|-----|--------|
+| "Merging repos reduces cross-repo coordination" | falsified | Most of that benefit comes from shared CI, which is achievable without merging | Removes the main argument for A |
+| "The 6 repos share a lot of code" | falsified | Measured: 4.2%, concentrated in 2 packages | Reframes the problem as a 2-package problem |
+| "Team growth makes polyrepo version conflicts inevitable" | falsified | 3 conflicts in 12 months; growth is gradual, not a cliff | Removes the urgency argument |
 
-An empty table here means the attack phase did not happen.
+An empty table here means the attack phase did not happen. A table where every row is the same status is nearly as suspicious — real attacks move beliefs in both directions.
 
 ## Pre-mortem (leading cause of death)
 
