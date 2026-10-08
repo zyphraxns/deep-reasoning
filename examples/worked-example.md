@@ -10,9 +10,9 @@ A simulated run, to show what the skill actually changes. The question is delibe
 
 ## What the skill forces internally
 
-Five options, three attack rounds, three material belief updates, independently confirmed facts. The user never sees most of it.
+Six options, three attack rounds, three material belief updates, independently confirmed facts. The user never sees most of it.
 
-The five options, and why they count as five rather than one idea wearing five hats:
+The six options, and why they count as six rather than one idea wearing five hats:
 
 | Option | Core mechanism |
 |--------|----------------|
@@ -21,8 +21,11 @@ The five options, and why they count as five rather than one idea wearing five h
 | C. Polyrepo + shared CI and versioned internal packages | Keep topology, add coordination machinery |
 | D. Monorepo for source, independent deploy pipelines | Hybrid — topology changes, release boundaries do not |
 | E. Fix the actual bottleneck with a build system (Nx / Bazel / Pants) | Reject the premise: topology may not be the root cause |
+| F. Change nothing — keep six repos and the current workflow | Status quo: price the possibility that the coordination pain is tolerable |
 
 E exists because first-principles decomposition asked whether repo layout was a cause at all. Without that option, every other candidate would have been a variant of "merge or don't merge".
+
+F is in the table because an option set of "merge / partly merge / reorganise" quietly assumes that something must be done. It was eliminated by the gate rather than outscored: the user stated that cross-repo changes are already blocking work, so "tolerate it" violates a stated constraint. Had the pain been merely annoying, F would have won on cost and reversibility.
 
 ## Compressed delivery (default output)
 
@@ -52,7 +55,7 @@ E exists because first-principles decomposition asked whether repo layout was a 
 （3 次）、确认了各方案的部署复杂度差异
 
 [过程行——仅当上方有可查验的产物时打印，否则省略]
-*过程：5 方案 · 3 轮对抗 · 独立确认 3 处 · 信念更新 3 条。*
+*过程：6 方案 · 3 轮对抗 · 独立确认 3 处 · 信念更新 3 条。*
 ```
 
 ## What the three material belief updates were
@@ -75,7 +78,7 @@ Note that "poor execution" would have been rejected. A cause of death needs a ca
 
 ## What "expand" adds
 
-The full record: the problem definition, the five-option table with preconditions and failure modes, the scoring matrix with declared weights and the sensitivity analysis showing which weight would flip the ranking, all three attack rounds with red-team defects and blue-team patches, and the verification log.
+The full record: the problem definition, the six-option table with preconditions and failure modes, the scoring matrix with declared weights and the source of each weight, the robustness statement showing what variation the winner survives and what flips it, all three attack rounds with red-team defects and blue-team patches, and the verification log.
 
 ## What the skill did not do
 

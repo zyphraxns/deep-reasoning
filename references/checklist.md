@@ -76,7 +76,7 @@ Print the process line **only when the delivery contains or links an artifact th
 
 In compressed mode, where the artifacts stay hidden, this line is a claim about work the user cannot verify. In the blind A/B run it was the single most common form of ritualisation — a grader described it as "ritual artifacts with nothing displayed behind them", which is exactly right: a reader cannot distinguish a model that ran four attack rounds from one that typed the sentence. If nothing is displayed behind it, omit the line.
 
-The checklist count must equal the number of checkboxes in this file (currently 27: divergence 6, attack 6, evidence 3, delivery 6, laziness review 6). When items are added or removed here, update every occurrence of the count — a self-check number that cannot be reproduced from the file is worse than no number.
+The checklist count must equal the number of checkboxes in this file (currently 30: divergence 8, attack 6, evidence 4, delivery 6, laziness review 6). When items are added or removed here, update every occurrence of the count — a self-check number that cannot be reproduced from the file is worse than no number.
 
 ---
 
@@ -86,7 +86,7 @@ Only on request. This section replays the artifacts actually written down during
 
 1. **Problem definition** — 3-5 sentences: substance, boundary, success criterion, constraints
 2. **Option space** — table with columns Option / Core mechanism / Preconditions / Cost / Failure mode
-3. **Scoring matrix** — dimensions and weights first (with justification), then scores, then a weight sensitivity analysis (which weight would flip the ranking)
+3. **Scoring matrix** — dimensions and weights first (with justification and the source of each weight), then scores, then the robustness statement (what variation the winner survives, what flips it)
 4. **Attack log** — per round: version attacked → red team defects (trigger / severity / probability basis) → blue team patches (with cost) → belief updates this round (with status)
 5. **Belief ledger** — table with columns Assumption / Status before / Evidence found / Status after / Impact. Statuses: supported, strengthened, weakened, falsified, unresolved
 6. **Pre-mortem** — assume the option failed; 3-5 specific causes of death, each following cause → observable mechanism → intermediate signal → failure condition → consequence
@@ -101,16 +101,18 @@ A ledger where nothing moved — every row still "unresolved", none strengthened
 
 Verify every item. All must pass before delivery.
 
-**The checklist result stays internal.** Report it only when the user asks, or when its items are actually displayed alongside it. A bare `checklist 27/27 passed` with nothing behind it is a claim the user cannot check — in a blind eval, a grader called it "more decorative than the line it replaced". The count earns its place only when the items are visible or the user explicitly asked.
+**The checklist result stays internal.** Report it only when the user asks, or when its items are actually displayed alongside it. A bare `checklist 30/30 passed` with nothing behind it is a claim the user cannot check — in a blind eval, a grader called it "more decorative than the line it replaced". The count earns its place only when the items are visible or the user explicitly asked.
 
 ### Divergence
 
 - [ ] Option count meets the hard floor for the current tier
 - [ ] Any two options differ in core mechanism (not parameters or naming)
 - [ ] Every option states its cost and failure mode
+- [ ] The status quo / do-nothing / decide-later option is present, or the hard-constraint gate eliminated it with a stated reason
 - [ ] Hard-constraint gate and dominance check ran before weighted scoring; dimensions and weights were declared **before** scoring
-- [ ] Weights are justifiable (not "25% each")
-- [ ] A weight sensitivity analysis was performed
+- [ ] Weights are justifiable (not "25% each") and each names its source (user-stated / project requirement / agent judgment)
+- [ ] A robustness check ran: how much weight and score variation the winner survives, and what specifically flips it
+- [ ] For a costly or hard-to-undo decision, reversibility and switching cost were compared dimensions
 
 ### Attack
 
@@ -118,13 +120,14 @@ Verify every item. All must pass before delivery.
 - [ ] Every defect has a trigger condition and a consequence, not "note that X"
 - [ ] Every blue-team patch states its cost
 - [ ] Attack rounds meet the hard floor
-- [ ] At least 3 different attack angles were used
-- [ ] Belief updates meet the hard floor, each recorded with a status (supported / strengthened / weakened / falsified / unresolved) and a stated reason; each marked material actually changed a ranking, a risk, confidence, a condition, or a next action
+- [ ] At least 3 different attack angles were used, and no two rounds attacked from the same lens
+- [ ] Belief updates meet the hard floor, each recorded with a status (supported / strengthened / weakened / falsified / unresolved) and the evidence or observation that moved it — "the attack provided further support" is not a cause; each marked material actually changed a ranking, a risk, confidence, a condition, or a next action
 
 ### Evidence
 
-- [ ] Checkable facts in the chain were actually verified (file / command / search)
+- [ ] Load-bearing facts were verified before the reasoning that depended on them, not after it
 - [ ] Factual conclusions cite a source
+- [ ] Where sources agree, they were checked for a shared primary origin — agreement within one lineage is one confirmation, not several
 - [ ] Counter-evidence was actively sought, and it appears in the delivery
 
 ### Delivery

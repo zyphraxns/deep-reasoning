@@ -26,7 +26,8 @@ Four techniques, split into two families. Doing only one family always produces 
 **Generative** — answers "what else could be true":
 
 - first principles + MECE decomposition
-- parallel option generation + weighted scoring matrix with sensitivity analysis
+- parallel option generation + weighted scoring matrix, then a robustness check on the winner
+- the status quo is always an option, and every weight names who set it — user, project constraint, or the model's own judgment
 
 **Adversarial** — answers "does it survive contact":
 

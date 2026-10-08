@@ -58,6 +58,7 @@ Internally, write 3-5 sentences covering:
 - where the boundary is (what is out of scope)
 - what counts as success (a decidable criterion)
 - known constraints (time, resources, non-negotiables)
+- how reversible it is (if this goes wrong, can it be undone, and at what cost)
 
 Then start immediately. Do not interrogate the user. Only stop to ask if a key ambiguity would send the entire reasoning direction off course — and then ask at most 3 questions in one round.
 
@@ -73,6 +74,8 @@ Then start immediately. Do not interrogate the user. Only stop to ask if a key a
 
 Default to **T2** when unspecified. The delivery budget constrains **output length**, not **thinking intensity** — all three tiers must complete steps 3-5 in full.
 
+**The tier is not locked at selection time.** If the run reveals that the decision is high-cost, irreversible, or rests on a fact you cannot verify, escalate a tier and say so in one line. Discovering mid-run that a question is bigger than it looked is not a reason to finish at the tier you started.
+
 ## Step 3: Diverge (generative techniques)
 
 Run the generative techniques in `references/techniques.md`: first principles + MECE decomposition, and parallel option generation + scoring matrix.
@@ -83,8 +86,10 @@ Hard requirements:
 
 - Options must differ **fundamentally**, not be variations of one idea. If two options differ only in parameters or naming, merge them or redo.
 - Every option must state: core mechanism, preconditions, cost, failure mode.
+- **The option space includes doing nothing.** Keep the status quo — or decide later — as an explicit option unless the hard-constraint gate eliminates it. Without this the option set is three flavours of action, and the possibility that the right move is no move is never priced at all.
 - **Gate before scoring.** An option that violates a non-negotiable constraint is eliminated outright — it never enters the matrix, because a disqualified option scored 8.7/10 is false precision, not analysis. Check dominance next: an option no worse on every dimension that matters and better on at least one needs no scoring at all. Only genuine trade-offs get weighted scoring.
-- Declare evaluation dimensions and weights **before** scoring. Deriving weights backwards from a preferred conclusion is the most common self-deception.
+- Declare evaluation dimensions and weights **before** scoring. Deriving weights backwards from a preferred conclusion is the most common self-deception. Each weight must name its source — `user-stated`, `project requirement`, or `agent judgment`. A weight is a value judgment, and an unlabelled one lets the model pass its own preferences off as the user's.
+- For a costly or hard-to-undo decision, **reversibility and switching cost are dimensions, not footnotes.** A cheap, easily reversed option and an expensive, unrecoverable one are not the same kind of bet, whatever the scores say.
 
 ## Step 4: Attack (adversarial techniques)
 
@@ -99,7 +104,9 @@ Hard requirements:
 
 ## Step 5: Verify external evidence
 
-Whenever the reasoning chain depends on checkable facts — version numbers, API behaviour, prices, dates, statistics, the current state of a codebase — verify them for real: read the file, run the command, search. Never fill in facts from memory.
+**Interleaved, not terminal.** Verify a claim when it becomes load-bearing, not at the end. A fact the option space rests on gets checked before options are generated; a fact that surfaces during an attack gets checked before its patch is accepted. Verifying last means a scoring matrix, two attack rounds and a belief ledger were spent on a possibility that one thirty-second check would have removed.
+
+Whenever a checkable fact — a version number, API behaviour, a price, a date, a statistic, the current state of a codebase — is load-bearing for the conclusion, a risk, or a revision condition, verify it for real: read the file, run the command, search. Never fill in facts from memory.
 
 Abstract reasoning and pure ideation are exempt — but only when the conclusion contains no externally checkable claims and does not depend materially on real-world state. If it does, verification is mandatory regardless of how abstract the path to it was.
 
@@ -136,6 +143,8 @@ Falling short means the work is not finished. **These floors are independent of 
 | Attack rounds | 1 | 2 | 3 |
 | Material belief updates | 1 | 2 | 3 |
 | External verification | Only where checkable claims exist | Where checkable claims exist | Same, plus independent confirmations |
+
+**On a debugging flow the floors map onto hypotheses, not options:** "distinct options" means competing hypotheses, and an attack round is one elimination pass — an observation that either rules a hypothesis out or fails to. The floor is the same; the unit is different.
 
 **Floors are defaults, not rituals.** An attack sequence may stop early — below the round floor — when the winner has survived every applicable angle and no decision-critical belief is unresolved; state the reason in one line. The option floor and the belief-update floor are hard. Confirmations count as independent only when their sources, methods, or data-generating processes are genuinely separate — four articles tracing to one press release are one confirmation.
 | Checklist | All pass | All pass | All pass |
