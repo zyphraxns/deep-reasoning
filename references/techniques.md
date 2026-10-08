@@ -37,9 +37,11 @@ Generative techniques answer "what else could be true"; adversarial techniques a
    - change the constraint (what if this limit could be relaxed?)
    - change the objective's weighting (what if a different metric came first?)
    - change the layer (what if it were solved upstream, downstream, or somewhere else entirely?)
-3. Declare evaluation dimensions and weights **before** scoring. Every weight must be justifiable — who cares about this, and why is it worth that much?
-4. After scoring, run a sensitivity analysis: move the heaviest weight up and down and see whether the ranking flips. If it flips, the conclusion is highly weight-sensitive and that must be reported.
-5. Record why each eliminated option was eliminated — it may revive during the attack phase.
+3. **Hard-constraint gate.** Any option violating a non-negotiable constraint is eliminated outright — it never enters the matrix. A disqualified option scored 8.7/10 is false precision, not analysis.
+4. **Dominance check.** If option A is no worse than B on every dimension that matters and better on at least one, B is dominated — say so and skip the matrix. Weighted scoring exists only for genuine trade-offs.
+5. Declare evaluation dimensions and weights **before** scoring. Every weight must be justifiable — who cares about this, and why is it worth that much?
+6. After scoring, run a sensitivity analysis: move the heaviest weight up and down and see whether the ranking flips. If it flips, the conclusion is highly weight-sensitive and that must be reported.
+7. Record why each eliminated option was eliminated — it may revive during the attack phase.
 
 **Test:** if two options differ only in parameters, naming, or implementation detail, they are one option.
 
@@ -58,11 +60,11 @@ Generative techniques answer "what else could be true"; adversarial techniques a
 **Procedure:**
 
 1. **Steelman.** Build the option under attack up to its strongest form — supply the preconditions it deserves, grant it its most favourable assumptions, implement it the best way it could be implemented. Attacking a weak version proves nothing.
-2. **Red team.** Hunt for defects. Each defect must state: trigger condition, severity, and the basis for its probability estimate. "There may be compatibility risks" is not a defect — it cannot be adjudicated.
-3. **Blue team.** For each defect, either give a fix or argue explicitly that it cannot be fixed. Unfixable defects go straight into the risk section of the conclusion.
-4. Record every belief this round materially moved, with its new status: supported, strengthened, weakened, falsified, or unresolved. A status change needs a stated reason. Do not manufacture falsifications to satisfy a count — a belief that survived a real attack is recorded as strengthened, and that is a result, not a failure.
-5. Repeat for the required number of rounds (see hard floors), each round attacking the previously patched version.
-6. If a round finds zero defects and falsifies zero assumptions, the attack was too weak. Switch angle and redo — do not record it as a pass.
+2. **Red team.** Hunt for defects. Each defect must state: trigger condition, severity, and likelihood — where `unknown` is a legitimate value — plus the evidence basis: observed, sourced, inferred, or speculative. A fabricated "medium" is worse than an honest "unknown". "There may be compatibility risks" is not a defect — it cannot be adjudicated.
+3. **Blue team.** For each defect, either give a fix or argue explicitly that it cannot be fixed. Unfixable defects go straight into the risk section of the conclusion. **Patch budget:** a patch that changes the option's core mechanism, adds a major dependency, or moves its cost by an order of magnitude is not a patch — it is a new option and must re-enter comparison as one.
+4. Record every belief this round materially moved, with its new status: supported, strengthened, weakened, falsified, or unresolved. A status change needs a stated reason. Do not manufacture falsifications to satisfy a count — a belief that survived a real attack is recorded as strengthened, and that is a result, not a failure. An update counts as material only if it changed at least one of: feasibility, option ranking, key risk, confidence, the revision condition, or the next action.
+5. Repeat for the required number of rounds (see hard floors), each round attacking the previously patched version. An attack sequence may stop early — below the round floor — when the winner has survived every applicable angle and no decision-critical belief is unresolved; state the reason in one line.
+6. If a round produces no decision-relevant defect and no material belief update, the attack was too weak. Switch angle and redo — do not record it as a pass. A round that finds a real defect whose fix survives is legitimate work even when every core belief ends up strengthened.
 
 **Attack angles available to the red team** (do not use only the first):
 
@@ -72,7 +74,8 @@ Generative techniques answer "what else could be true"; adversarial techniques a
 - Implementation failure: what happens when people do not execute as designed?
 - Time: does it still hold in six months, in three years?
 - Inversion: if you wanted this option to fail, how would you guarantee it?
-- Evidence quality: does the supporting evidence actually support the claim — and do the sources trace back to a single origin? Four articles citing one press release are one source, not four.
+- Selection: why did the winner win? What hidden assumption in the scoring — a weight, a declared constraint, a feasibility judgment — would hand the win to the runner-up? Attack the ranking, not only the ranked.
+- Evidence quality: does the supporting evidence actually support the claim — and do the sources trace back to a single origin? Four articles citing one press release are one source, not four. Confirmations count as independent only when their sources, methods, or data-generating processes are genuinely separate.
 - Base rates: what do historical rates say, and is this case genuinely different or just being treated as special?
 - Incentives: does anyone involved benefit from this looking true — vendors, advocates, the model itself?
 - Measurement: does the metric being cited actually measure the thing that matters?
@@ -95,8 +98,8 @@ Generative techniques answer "what else could be true"; adversarial techniques a
 1. **Actively falsify.** Write down explicitly: "if my conclusion is wrong, what is the most likely reason?" Then go looking for that evidence. When counter-evidence is found, present it as found — never soften it.
 2. **Weigh counter-evidence.** Deliberately list evidence for and against, then compare their **quality** — source reliability, sample size, recency — not just their quantity.
 3. **Pre-mortem.** Assume you are in the future and the option has failed completely. Work backwards for five minutes to find why. Write 3-5 specific causes of death, each following the chain: cause → observable mechanism → intermediate signal → failure condition → consequence. A chain you cannot attach a signal to is a narrative, not a cause. "Poor execution" is a symptom, not a cause of death.
-4. **Falsification condition.** State explicitly: "if signal X appears, this conclusion should be overturned." If you cannot write one, the conclusion is not falsifiable — which means there is no conclusion.
-5. **Confidence statement.** Attach a confidence level (high / medium / low) and name the main source of uncertainty.
+4. **Falsification / revision condition.** State explicitly: "if signal X appears, this conclusion should be overturned or reopened." For technical conclusions the signal is a fact (`benchmark < X`); for design conclusions it is an observed failure (playtesters cannot parse the wave rhythm); for preference questions it is the preference itself. If you cannot write one, the conclusion is not falsifiable — which means there is no conclusion.
+5. **Confidence statement.** Attach a confidence level (high / medium / low) and name the main source of uncertainty. `high` is earned only when all four hold: no unresolved decision-critical belief, no unverified conclusion-critical claim, the ranking survives reasonable weight perturbation, and no contradiction remains open. Otherwise it is `medium` or `low` — a confident tone is not a confidence level.
 
 **Test:** an unfalsifiable conclusion is not a strong conclusion, it is an evasion.
 
@@ -116,3 +119,4 @@ Generative techniques answer "what else could be true"; adversarial techniques a
 | Existing options, need a decision | Steelman → red/blue rounds → pre-mortem |
 | Option chosen, assessing risk | Pre-mortem primary, red team to finish |
 | Pure ideation | Parallel options + MECE split, scale back the attack phase |
+| Debugging — a symptom, no known cause | Competing hypotheses → discriminating observations → cheap tests → elimination. No matrix, no pre-mortem. |

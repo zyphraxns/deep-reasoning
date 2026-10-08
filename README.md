@@ -4,7 +4,7 @@ Stop your agent from answering on its first plausible idea.
 
 **English** | [简体中文](README.zh-CN.md)
 
-Ask a model a hard question and it will produce a confident answer in one pass. Ask it to "think deeply" and you usually get the same answer wearing a longer coat. Deep Reasoning is a skill that changes what the model is structurally required to do before it is allowed to answer: produce multiple fundamentally different options, attack each one adversarially, falsify its own assumptions, and only then converge — delivering a short conclusion first, with the full chain available on request.
+Ask a model a hard question and it will produce a confident answer in one pass. Ask it to "think deeply" and you usually get the same answer wearing a longer coat. Deep Reasoning is a skill that changes what the model is structurally required to do before it is allowed to answer: produce multiple fundamentally different options, attack each one adversarially, test and update its own beliefs, and only then converge — delivering a short conclusion first, with the full reasoning record available on request.
 
 ## The honest premise
 
@@ -40,7 +40,7 @@ Each tier carries hard floors. Falling short means the work is not finished:
 | Distinct options | 2 | 3 | 5 |
 | Attack rounds | 1 | 2 | 3 |
 | Material belief updates | 1 | 2 | 3 |
-| External verification | where fact-dependent | required | required, cross-verified |
+| External verification | where fact-dependent | where fact-dependent | same, plus independent confirmations |
 
 ## Why the output is short
 
@@ -59,18 +59,19 @@ Assumption: <only when the framing diverges from what you asked>
 **Falsification condition:** if <signal> appears, revisit
 **Verified:** <what was actually checked and how>
 
-*Process: 3 options · 2 attack rounds · 2 belief updates · checklist 27/27 passed. Say "expand" for the full chain.*
+[Process line — print only when an inspectable artifact is displayed above; otherwise omit]
+*Process: 3 options · 2 attack rounds · 2 belief updates.*
 ```
 
 Three switches, always available:
 
 | Say | Get |
 |-----|-----|
-| `expand` | the full chain — option space, scoring matrix, per-round attack log, pre-mortem |
-| `save` | the full chain written to a markdown file, chat reply still compressed |
+| `expand` | the full record — option space, scoring matrix, per-round attack log, pre-mortem |
+| `save` | the full record written to a markdown file, chat reply still compressed |
 | `be brief` | conclusion + 3 lines — internal process intensity unchanged |
 
-Three things may never be compressed away: the falsification condition, any counter-evidence found, and the largest risk with its trigger. A conclusion with no falsification condition is not a strong conclusion — it is an evasion.
+Three things may never be compressed away: the falsification / revision condition, any counter-evidence found, and the largest risk with its trigger. A conclusion with no falsification condition is not a strong conclusion — it is an evasion.
 
 A fourth line is mandatory even when the answer is short: `Verified:`. In the first eval pass, checking one performance claim turned a confident yes into a conditional answer — and nothing in the output would have revealed that anything had been checked. A count in the process line says how many checks ran; the `Verified:` line says which.
 

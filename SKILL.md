@@ -1,6 +1,6 @@
 ---
 name: deep-reasoning
-description: Force maximum-effort reasoning — diverge into several fundamentally different options, attack each one adversarially, then deliver a compressed conclusion with the full reasoning chain available on request. Use ONLY when the user explicitly asks for deeper or more rigorous thinking, e.g. 「深度思考」「深度推理」「满油门」「踩到底」「想全一点」「别偷懒」「认真想」, "think harder", "think deeply", "deep think", "consider everything", "what am I missing", "poke holes in this". Do not invoke on simple factual lookups, single-step instructions, or formatting tasks. This skill constrains the model's own reasoning process; to interrogate the user's plan instead, use a separate interviewing skill.
+description: Force maximum-effort reasoning — diverge into several fundamentally different options, attack each one adversarially, then deliver a compressed conclusion with the full reasoning record available on request. Use ONLY when the user explicitly asks for deeper or more rigorous thinking, e.g. 「深度思考」「深度推理」「满油门」「踩到底」「想全一点」「别偷懒」「认真想」, "think harder", "think deeply", "deep think", "consider everything", "what am I missing", "poke holes in this". Do not invoke on simple factual lookups, single-step instructions, or formatting tasks. This skill constrains the model's own reasoning process; to interrogate the user's plan instead, use a separate interviewing skill.
 ---
 
 # Deep Reasoning
@@ -23,7 +23,7 @@ Rule 4 is the one most likely to be applied incorrectly. Writing the reasoning d
 The user will not read this file, and should not have to. So state the contract up front and hand over control:
 
 ```
-Tier 2 · conclusion first, ~20 lines. Say "expand" for the full chain, or "save" for a file.
+Tier 2 · conclusion first, ~20 lines. Say "expand" for the full record, or "save" for a file.
 ```
 
 **Print this banner only when the skill actually applies.** If the skill is declining to apply, answer the question directly and do not print a contract for a process that is not running.
@@ -32,7 +32,7 @@ Available switches:
 
 | User says | Behaviour |
 |-----------|-----------|
-| "expand", "show the reasoning", "full chain" | Output the complete chain: option space, scoring matrix, per-round attack log, pre-mortem |
+| "expand", "show the reasoning", "full record" | Output the complete record: option space, scoring matrix, per-round attack log, pre-mortem |
 | "save", "save to file", "write it up" | Write the full reasoning to a markdown file and deliver it as an artifact; keep the chat reply compressed |
 | "be brief", "conclusion only", "tl;dr" | Shorter than default (conclusion + 3 lines), while still running the full process |
 
@@ -77,10 +77,13 @@ Default to **T2** when unspecified. The delivery budget constrains **output leng
 
 Run the generative techniques in `references/techniques.md`: first principles + MECE decomposition, and parallel option generation + scoring matrix.
 
+**Match the flow to the problem type.** A debugging question — a symptom with no known cause — gets no option matrix and no pre-mortem. It gets the debugging flow: competing hypotheses → discriminating observations → cheap tests → elimination. Pure ideation scales the attack phase back. The scoring matrix exists for decisions that genuinely trade off.
+
 Hard requirements:
 
 - Options must differ **fundamentally**, not be variations of one idea. If two options differ only in parameters or naming, merge them or redo.
 - Every option must state: core mechanism, preconditions, cost, failure mode.
+- **Gate before scoring.** An option that violates a non-negotiable constraint is eliminated outright — it never enters the matrix, because a disqualified option scored 8.7/10 is false precision, not analysis. Check dominance next: an option no worse on every dimension that matters and better on at least one needs no scoring at all. Only genuine trade-offs get weighted scoring.
 - Declare evaluation dimensions and weights **before** scoring. Deriving weights backwards from a preferred conclusion is the most common self-deception.
 
 ## Step 4: Attack (adversarial techniques)
@@ -91,7 +94,8 @@ Hard requirements:
 
 - Before attacking, build the leading option up to its strongest form (steelman). Attack that. Attacking a straw man is worthless.
 - Every attack round must produce concrete, decidable defects — not "there may be risks".
-- Record every belief this round materially moved, with its new status — supported / strengthened / weakened / falsified / unresolved. If nothing moved, the attack was too weak: switch angle and redo. Never manufacture falsifications to satisfy a count — a belief that genuinely survived attack is recorded as strengthened, and that is a result, not a failure.
+- Record every belief this round materially moved, with its new status — supported / strengthened / weakened / falsified / unresolved. **Material** means the update changed at least one of: feasibility, option ranking, key risk, confidence, the revision condition, or the next action. "I confirmed the risk further" with no downstream change is not material. If nothing material moved, the attack was too weak: switch angle and redo. Never manufacture falsifications to satisfy a count — a belief that genuinely survived attack is recorded as strengthened, and that is a result, not a failure.
+- **Attack the selection, not only the winner.** Red team the ranking itself: what hidden assumption in the scoring — a weight, a declared constraint, a feasibility judgment — would hand the win to the runner-up?
 
 ## Step 5: Verify external evidence
 
@@ -103,6 +107,8 @@ Abstract reasoning and pure ideation are exempt — but only when the conclusion
 
 **Cite artifacts, not conclusions.** Name the script, the file and line, the URL. Where the recommendation depends on a number, state how it was measured and whether it is reproducible; if it is not, say `not independently checkable` rather than implying otherwise. Both arms of an eval run produced precise numbers that did not survive re-measurement — verification reduces confabulation, it does not eliminate it.
 
+**Prefer cheap tests over continued speculation.** When one unresolved belief dominates the decision and a cheap test can settle it, the best answer is often "measure X first", not a longer analysis.
+
 ## Step 6: Deliver
 
 **First, self-check internally.** Verify every item in the checklist in `references/checklist.md`. All items must pass before delivery. The checklist result is internal: report it only when the user asks, or when its items are displayed alongside it.
@@ -111,12 +117,12 @@ Abstract reasoning and pure ideation are exempt — but only when the conclusion
 
 However short the compression, three categories of information may **never** be dropped:
 
-1. **Falsification condition** — what would make this conclusion wrong. A conclusion without one is not falsifiable, which means the attack phase did not happen.
+1. **Falsification / revision condition** — the observable signal that would overturn or reopen this conclusion. For a technical decision it is a fact (`benchmark < X`); for a design decision it is an observed failure (playtesters cannot parse the wave rhythm); for a preference question it is the preference itself (`if you value simplicity over density, the other option wins`). A conclusion without one is not falsifiable, which means the attack phase did not happen.
 2. **Counter-evidence** — anything the attack phase found that points the other way must surface in the risk or falsification line. Hiding counter-evidence is a form of deception.
 3. **The largest risk and its trigger** — not "there is execution risk", but "it breaks when this signal appears".
 4. **Verification status** — what was actually checked, how, and the artifact that proves it: a script path, a file and line, a URL. Or "nothing checkable in this conclusion". A count in the process line says how many checks ran; this line says which.
 
-Expanded mode replays the artifacts actually written down during the run — the option table, the matrix, the attack log. If something was not written while it happened, say so and show what exists. Never reconstruct a complete-looking chain after the fact: a post-hoc explanation is not a record.
+Expanded mode replays the artifacts actually written down during the run — the option table, the matrix, the attack log. If something was not written while it happened, say so and show what exists. Never reconstruct a complete-looking record after the fact: a post-hoc explanation is not a record.
 
 **When the request was for ideas, keep the comparison.** Compression may cut length, not the thing the user asked for. "Help me think about how to design X" is a request for options, not a decision — a compressed delivery that returns one recommendation has answered a different question. Keep one line per rejected alternative, with why it lost. In an eval on an open-ended game design question, the answer that named what it rejected and what it would fall back to was rated well above a longer answer that silently fused five approaches into one; the only thing it was missing was exactly this comparison.
 
@@ -129,7 +135,9 @@ Falling short means the work is not finished. **These floors are independent of 
 | Distinct options | 2 | 3 | 5 |
 | Attack rounds | 1 | 2 | 3 |
 | Material belief updates | 1 | 2 | 3 |
-| External verification | Only where checkable claims exist | Where checkable claims exist | Same, plus cross-verification |
+| External verification | Only where checkable claims exist | Where checkable claims exist | Same, plus independent confirmations |
+
+**Floors are defaults, not rituals.** An attack sequence may stop early — below the round floor — when the winner has survived every applicable angle and no decision-critical belief is unresolved; state the reason in one line. The option floor and the belief-update floor are hard. Confirmations count as independent only when their sources, methods, or data-generating processes are genuinely separate — four articles tracing to one press release are one confirmation.
 | Checklist | All pass | All pass | All pass |
 
 ## Lazy patterns

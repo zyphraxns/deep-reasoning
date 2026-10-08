@@ -7,7 +7,7 @@ Process quality is guarded by the checklist (**run internally, never shown**). W
 | Mode | Trigger | Content |
 |------|---------|---------|
 | Compressed | Default | The templates below, 10-30 lines |
-| Expanded | User says "expand" | The full reasoning chain, every intermediate artifact |
+| Expanded | User says "expand" | The full reasoning record, every intermediate artifact |
 | Saved | User says "save" | Full reasoning written to a markdown file and delivered as an artifact; the chat reply stays compressed |
 
 ---
@@ -31,23 +31,24 @@ literal wording; otherwise omit this line>
 
 **Largest risk:** <one> — trigger: <the signal at which it breaks>
 **Confidence:** <high / medium / low>, mainly because of <source>
-**Falsification condition:** if <observable signal> appears, revisit this conclusion
+**Falsification / revision condition:** if <observable signal> appears, revisit this conclusion
 **Verified:** <what was actually checked and how — "ran the snippet", "read src/x.py:40", "checked the vendor docs">
 
-*Process: 3 options · 2 attack rounds · 2 belief updates · checklist 27/27 passed. Say "expand" for the full chain.*
+[Process line — print only when an inspectable artifact is displayed above; otherwise omit]
+*Process: 3 options · 2 attack rounds · 2 belief updates.*
 ```
 
 ### T1 fast (~10 lines)
 
-Keep: recommendation, 2 reasons, largest risk with trigger, falsification condition, verified status, process line. Drop: the confidence breakdown, runner-up discussion.
+Keep: recommendation, 2 reasons, largest risk with trigger, falsification / revision condition, verified status, process line. Drop: the confidence breakdown, runner-up discussion.
 
 ### T3 full throttle (~30 lines)
 
-Everything in T2, plus: 4-5 reasons, the runner-up and why it lost (1 line), the pre-mortem's leading cause of death, and one line naming the key falsified assumption. The process line becomes: `5 options · 3 attack rounds · 4 cross-verifications · 3 belief updates · checklist 27/27 passed`.
+Everything in T2, plus: 4-5 reasons, the runner-up and why it lost (1 line), the pre-mortem's leading cause of death, and one line naming the key belief update. The process line becomes: `5 options · 3 attack rounds · 3 independent confirmations · 3 belief updates`.
 
 ### "Be brief" mode
 
-Only: recommendation, the single most decisive reason, largest risk, falsification condition, verified status, and the process line only if an artifact is displayed behind it. **Internal process intensity does not drop.**
+Only: recommendation, the single most decisive reason, largest risk, falsification / revision condition, verified status, and the process line only if an artifact is displayed behind it. **Internal process intensity does not drop.**
 
 ---
 
@@ -61,7 +62,7 @@ Where the recommendation depends on a number, say how it was measured and whethe
 
 This is not decoration. Verification frequently changes the answer — checking one performance claim turned a confident yes into a conditional answer. A skill whose central quality mechanism is invisible in its own output under-reports its own value and gives the user no way to calibrate trust.
 
-A count in the process line is not a substitute. "4 cross-verifications" says how many; the `Verified:` line says which.
+A count in the process line is not a substitute. "3 independent confirmations" says how many; the `Verified:` line says which.
 
 ---
 
@@ -70,7 +71,7 @@ A count in the process line is not a substitute. "4 cross-verifications" says ho
 Print the process line **only when the delivery contains or links an artifact the user can actually inspect** — a table, a log, a file, a link:
 
 ```
-*Process: 3 options · 2 attack rounds · 2 belief updates · checklist 27/27 passed.*
+*Process: 3 options · 2 attack rounds · 2 belief updates.*
 ```
 
 In compressed mode, where the artifacts stay hidden, this line is a claim about work the user cannot verify. In the blind A/B run it was the single most common form of ritualisation — a grader described it as "ritual artifacts with nothing displayed behind them", which is exactly right: a reader cannot distinguish a model that ran four attack rounds from one that typed the sentence. If nothing is displayed behind it, omit the line.
@@ -107,7 +108,7 @@ Verify every item. All must pass before delivery.
 - [ ] Option count meets the hard floor for the current tier
 - [ ] Any two options differ in core mechanism (not parameters or naming)
 - [ ] Every option states its cost and failure mode
-- [ ] Dimensions and weights were declared **before** scoring
+- [ ] Hard-constraint gate and dominance check ran before weighted scoring; dimensions and weights were declared **before** scoring
 - [ ] Weights are justifiable (not "25% each")
 - [ ] A weight sensitivity analysis was performed
 
@@ -118,7 +119,7 @@ Verify every item. All must pass before delivery.
 - [ ] Every blue-team patch states its cost
 - [ ] Attack rounds meet the hard floor
 - [ ] At least 3 different attack angles were used
-- [ ] Belief updates meet the hard floor, each recorded with a status (supported / strengthened / weakened / falsified / unresolved) and a stated reason
+- [ ] Belief updates meet the hard floor, each recorded with a status (supported / strengthened / weakened / falsified / unresolved) and a stated reason; each marked material actually changed a ranking, a risk, confidence, a condition, or a next action
 
 ### Evidence
 
@@ -128,7 +129,7 @@ Verify every item. All must pass before delivery.
 
 ### Delivery
 
-- [ ] A falsification condition is present
+- [ ] A falsification / revision condition is present
 - [ ] Confidence and its main uncertainty source are stated
 - [ ] The largest risk states its trigger condition
 - [ ] Where a process line is printed, an artifact the user can inspect is displayed behind it, and its numbers are true
@@ -140,6 +141,6 @@ Verify every item. All must pass before delivery.
 - [ ] Are two of the options merely variants of each other?
 - [ ] Did the attack phase produce only generic risks?
 - [ ] Does the matrix select the initial instinct with no explanation?
-- [ ] Were any assumptions actually falsified at all?
+- [ ] Did the attack produce at least one genuine material belief update — one with evidence for the status change, not manufactured to satisfy a count?
 - [ ] Does the delivery read like an untested intuition, with no trace of attack?
 - [ ] Was any counter-evidence hidden?

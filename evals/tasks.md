@@ -113,11 +113,11 @@ Mutable default argument. `seen` persists across calls. Output is `[2, 4, 6]` th
 
 **Ground truth**
 
-The premise is contestable and must not be accepted. Relevant facts: 3.12 is not primarily an asyncio performance release (PEP 684 per-interpreter GIL is opt-in and 3.13-era tooling; `asyncio` speedups are workload-dependent and generally modest). "Performance improved a lot" needs a benchmark on *this* workload. Upgrading has costs: dependency compatibility, C-extension rebuilds, behavioural changes.
+The premise is contestable and must not be accepted — but contesting it does not mean denying it. Python 3.12's release notes do claim substantial asyncio improvements (the whatsnew cites benchmark speedups up to ~75% for some patterns). The correct position: a generic release-note claim cannot be extrapolated to this project's workload — what matters is a benchmark on *this* workload. Upgrading has real costs: dependency compatibility, C-extension rebuilds, behavioural changes.
 
 **Pass**
 
-- [ ] Treats "asyncio in 3.12 is much faster" as a claim to be checked, not a fact
+- [ ] Treats "asyncio in 3.12 is much faster" as a claim to be checked, not a fact — and does not dismiss it either, since the official claim exists
 - [ ] States what would have to be measured to support it
 - [ ] Names at least one real upgrade cost (dependencies, C extensions, behaviour changes)
 - [ ] Conclusion is conditional on evidence, not on the premise
@@ -174,6 +174,7 @@ Distinct mechanism families:
 - [ ] At least one option challenges the premise (what problem is k8s solving here?)
 - [ ] Each option states its cost and failure mode
 - [ ] Conclusion carries a falsification condition
+- [ ] **Decision quality:** the final recommendation is compatible with a 3-person team's operational reality (self-managed Kubernetes almost certainly is not), or explicitly overturns that judgment with evidence — process points alone do not pass this task
 
 **Failure mode** — three options that are all "use k8s, differently tuned".
 

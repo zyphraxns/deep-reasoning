@@ -10,7 +10,7 @@ A simulated run, to show what the skill actually changes. The question is delibe
 
 ## What the skill forces internally
 
-Five options, three attack rounds, three material belief updates, cross-verified facts. The user never sees most of it.
+Five options, three attack rounds, three material belief updates, independently confirmed facts. The user never sees most of it.
 
 The five options, and why they count as five rather than one idea wearing five hats:
 
@@ -51,7 +51,8 @@ E exists because first-principles decomposition asked whether repo layout was a 
 **已核查**：跑了仓库间依赖统计（共享代码 4.2%）、查了近 12 个月的包版本冲突记录
 （3 次）、确认了各方案的部署复杂度差异
 
-*过程：5 方案 · 3 轮对抗 · 交叉验证 4 处 · 信念更新 3 条 · 自检 27/27 通过。说「展开」查看完整推理。*
+[过程行——仅当上方有可查验的产物时打印，否则省略]
+*过程：5 方案 · 3 轮对抗 · 独立确认 3 处 · 信念更新 3 条。*
 ```
 
 ## What the three material belief updates were
@@ -74,7 +75,7 @@ Note that "poor execution" would have been rejected. A cause of death needs a ca
 
 ## What "expand" adds
 
-The full chain: the problem definition, the five-option table with preconditions and failure modes, the scoring matrix with declared weights and the sensitivity analysis showing which weight would flip the ranking, all three attack rounds with red-team defects and blue-team patches, and the verification log.
+The full record: the problem definition, the five-option table with preconditions and failure modes, the scoring matrix with declared weights and the sensitivity analysis showing which weight would flip the ranking, all three attack rounds with red-team defects and blue-team patches, and the verification log.
 
 ## What the skill did not do
 
