@@ -58,7 +58,7 @@ Every compressed delivery carries a `Verified:` line stating **what was checked 
 
 **Cite the artifact, not the claim.** Name the script path, the file and line, the URL. In a blind A/B run of this skill, both arms produced precise numbers that did not survive re-measurement — a speedup reported as 740x that re-measured at 972x, a wrong current version, a feature attributed to the wrong release. A `Verified:` line that cannot be checked is one more unfalsifiable claim.
 
-Where the recommendation depends on a number, say how it was measured and whether it can be reproduced. If it cannot, write `not independently checkable` rather than implying it was.
+Where the recommendation depends on a number, say how it was measured and whether it can be reproduced. If it cannot, write `not independently checkable` rather than implying it was. A multi-source claim must name the sources it is claiming — "multi-source consistent" with no sources shown is a claim, not a citation.
 
 This is not decoration. Verification frequently changes the answer — checking one performance claim turned a confident yes into a conditional answer. A skill whose central quality mechanism is invisible in its own output under-reports its own value and gives the user no way to calibrate trust.
 
