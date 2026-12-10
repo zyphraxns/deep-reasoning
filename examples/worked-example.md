@@ -10,6 +10,8 @@ A simulated run, to show what the skill actually changes. The question is delibe
 
 ## What the skill forces internally
 
+Because the question is open, a real divergent brainstorm runs first: 21 ideas generated internally with judgement deferred (including "delete half the repos", "vendor the CI", "ban cross-repo edits", "hire a coordinator", "do nothing"). They are clustered into 5 directions and ONE menu is shown with a recommendation (direction C); the user may reply "你定" to accept. No questions asked. The 21 raw ideas stay in the internal record (available via `expand`).
+
 Six options, three attack rounds, three material belief updates, independently confirmed facts. The user never sees most of it.
 
 The six options, and why they count as six rather than one idea wearing five hats:
@@ -44,6 +46,8 @@ F is in the table because an option set of "merge / partly merge / reorganise" q
 
 **最大风险**：共享 CI 落地后主干构建时长上升 —— 触发条件：单次 CI 超过 15 分钟时，
 团队会开始绕过流水线本地合并，回到原点
+
+**可执行下一步**：本周内跑一个 30 分钟的共享 CI 原型（只接 2 个仓库），周五用构建时长和合并冲突率两个数字决定是否推广到全部 6 个仓库。
 
 **置信度**：中高，不确定性主要来自 4.2% 这个占比只统计了源码行数，
 未包含接口耦合与发布节奏耦合

@@ -21,7 +21,12 @@ If you want the compute ceiling raised, use your platform's reasoning-effort set
 
 ## What it enforces
 
-Four techniques, split into two families. Doing only one family always produces a half-finished result.
+Five techniques, split into three families. Doing only one family always produces a half-finished result.
+
+**Divergent** — answers "how many directions could exist before we judge any of them" (only for open / creative questions, skippable menu):
+
+- real brainstorm inside the model: 15–30 ideas, deferred judgement, wild ideas welcome, combine and improve
+- cluster into 3–5 fundamentally different directions with a recommended menu — the user may say "你定" to skip
 
 **Generative** — answers "what else could be true":
 
@@ -72,9 +77,9 @@ Three switches, always available:
 | `save` | the full record written to a markdown file, chat reply still compressed |
 | `be brief` | conclusion + 3 lines — internal process intensity unchanged |
 
-Three things may never be compressed away: the falsification / revision condition, any counter-evidence found, and the largest risk with its trigger. A conclusion with no falsification condition is not a strong conclusion — it is an evasion.
+Four things may never be compressed away: the falsification / revision condition, any counter-evidence found, the largest risk with its trigger, and an actionable next step (a concrete action, not "consider X"). A conclusion with no falsification condition is not a strong conclusion — it is an evasion.
 
-A fourth line is mandatory even when the answer is short: `Verified:`. In the first eval pass, checking one performance claim turned a confident yes into a conditional answer — and nothing in the output would have revealed that anything had been checked. A count in the process line says how many checks ran; the `Verified:` line says which.
+A fifth line is mandatory even when the answer is short: `Verified:`. In the first eval pass, checking one performance claim turned a confident yes into a conditional answer — and nothing in the output would have revealed that anything had been checked. A count in the process line says how many checks ran; the `Verified:` line says which.
 
 The `Process:` line is printed **only when an artifact the user can inspect sits behind it**. It was the most common ritual found in testing: a claim about work, in the one mode that deliberately shows no work. A reader must not be left unable to tell a model that ran four attack rounds from one that typed the sentence.
 
@@ -96,7 +101,7 @@ cp -r deep-reasoning ~/.workbuddy/skills/
 cp -r deep-reasoning ~/.trae-cn/skills/
 ```
 
-Any other agent that loads `SKILL.md` files works the same way — put the folder wherever that agent looks for skills. If the agent auto-triggers on the description rather than on explicit invocation, the description is written to require an explicit request, so it will not fire on ordinary questions.
+Any other agent that loads `SKILL.md` files works the same way — put the folder wherever that agent looks for skills. If the agent auto-triggers on the description, the description covers both explicit deep-reasoning phrases and open idea requests (e.g. 「头脑风暴」, "brainstorm", "what else could we do").
 
 ## How to use it
 
@@ -106,11 +111,12 @@ Just ask, and say one of the trigger phrases:
 深度思考：把 xyz 的架构选型过一遍，别偷懒
 think harder about whether we should shard this now
 what am I missing here — poke holes in this plan
+头脑风暴：这个新功能还能怎么做？帮我想想法
 ```
 
 Default tier is T2. Say "full throttle" / "满油门" / "max" for T3. Say "be brief" for a shorter delivery.
 
-Add the skill only where it earns its keep: it needs at least 2 options and one attack round to function. Simple lookups, single-step instructions, and formatting tasks do not need it — the skill lists these as explicit non-use cases.
+Open / creative questions run a real internal brainstorm first (15–30 ideas, deferred judgement), then show one skippable direction menu before the rigorous comparison. Add the skill only where it earns its keep: it needs at least 2 options and one attack round to function. Simple lookups, single-step instructions, and formatting tasks do not need it — the skill lists these as explicit non-use cases.
 
 ## Repository layout
 
@@ -118,7 +124,7 @@ Add the skill only where it earns its keep: it needs at least 2 options and one 
 deep-reasoning/
 ├── SKILL.md                    # the skill itself — steps, hard floors, output contract
 ├── references/
-│   ├── techniques.md           # operating manuals, attack angles, anti-patterns
+│   ├── techniques.md           # five technique manuals, attack angles, anti-patterns
 │   └── checklist.md            # internal checklist + the three delivery templates
 ├── adapters/
 │   └── workbuddy/              # reference implementation of the step 0 budget check
@@ -144,7 +150,7 @@ Ideas worth adding adapters for — pull requests welcome:
 
 ## Scope
 
-This skill constrains the model's **own** reasoning. It does not interrogate you about your plan — that is a different job, better served by a dedicated interviewing skill. Keeping the two separate keeps both triggers clean.
+This skill constrains the model's **own** reasoning. It does not interrogate you about your plan. On an open question it runs a real brainstorm inside the model and offers one skippable direction menu — never a questionnaire.
 
 ## Contributing
 

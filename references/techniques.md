@@ -1,6 +1,32 @@
-# Operating manual for the four techniques
+# Operating manual for the five techniques
 
-Generative techniques answer "what else could be true"; adversarial techniques answer "does it survive contact". Doing only one of the two always produces a half-finished result.
+Divergent brainstorming answers "how many directions could exist before we judge any of them"; generative techniques answer "what else could be true and how do they compare"; adversarial techniques answer "does it survive contact". Doing only one family always produces a half-finished result.
+
+---
+
+## Divergent: Real brainstorm (deferred judgement)
+
+**What it fixes:** generating three safe options and calling it ideation; judging ideas before they have had a chance to breed; mistaking an interview with the user for a brainstorm.
+
+**When to run:** only on open / creative questions — the user asks for ideas, "头脑风暴", "还有什么可能", or has not fixed the approach. Skip on specific questions with a decided scope.
+
+**Procedure — four hard rules, in this order:**
+
+1. **Defer judgement.** While generating, do not evaluate cost, feasibility, quality, or fit. Even "that is obviously impractical" is a judgement — ban it for this phase. Evaluation happens in Step 4, never here.
+2. **Quantity first.** Write down 15–30 ideas (T1 at least 12) before reading any of them critically. Target number, not a handful; the count is written down internally (do not display unless `expand`).
+3. **Welcome the wild ones.** Deliberately include bold, odd, and apparently impractical ideas. A safe-only set means the brainstorm did not happen. The wild ones are raw material, not candidates for the final option floor.
+4. **Combine and improve.** Before clustering, actively merge two ideas, extend one by another's mechanism, or invert an assumption to spawn new ones. Combination is where the non-obvious directions come from.
+
+**Clustering:** group the raw ideas into 3–5 **fundamentally different** directions — difference in core mechanism, not parameters or naming (the three difference levers in Generative 2 still apply). Present ONE menu: direction name + one-line tradeoff + recommended direction. Ask nothing. The user may answer "你定" / "skip" / "go" to accept the recommendation without further questions.
+
+**Hand-off:** Step 4 starts from the selected (or default) direction. The brainstorm's raw ideas are an artifact for `expand`, not a substitute for the comparison matrix.
+
+**Anti-patterns:**
+
+- Asking the user a series of questions and calling it brainstorming — that is an interview, not divergent generation.
+- Presenting 3 "wild" options that are just parameter variants of the safe option.
+- Killing an idea during generation with "that won't work" — deferred judgement means exactly that.
+- Showing all 30 raw ideas by default — the menu is the delivery; the raw pool belongs in the record.
 
 ---
 
@@ -115,10 +141,10 @@ Generative techniques answer "what else could be true"; adversarial techniques a
 
 ## Choosing a combination
 
-| Problem type | Recommended combination |
-|--------------|------------------------|
-| Brand new, no existing options | First principles → parallel options → falsification |
-| Existing options, need a decision | Steelman → red/blue rounds → pre-mortem |
-| Option chosen, assessing risk | Pre-mortem primary, red team to finish |
-| Pure ideation | Parallel options + MECE split, scale back the attack phase |
+| Situation | Combination |
+|-----------|-------------|
+| Brand new / open idea request | Divergent brainstorm → parallel options + MECE split → light attack (1 round) |
+| Existing options to compare | Parallel options + scoring matrix → full attack |
+| Option already chosen | Steelman → red/blue + falsification → verify |
+| Pure ideation with no decision at stake | Divergent brainstorm → cluster → **no matrix, no pre-mortem** — just the menu with a recommendation |
 | Debugging — a symptom, no known cause | Competing hypotheses → discriminating observations → cheap tests → elimination. No matrix, no pre-mortem. |

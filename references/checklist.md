@@ -32,6 +32,7 @@ literal wording; otherwise omit this line>
 **Largest risk:** <one> — trigger: <the signal at which it breaks>
 **Confidence:** <high / medium / low>, mainly because of <source>
 **Falsification / revision condition:** if <observable signal> appears, revisit this conclusion
+**Actionable next step:** <one concrete decidable action; owner / first checkpoint where relevant>
 **Verified:** <what was actually checked and how — "ran the snippet", "read src/x.py:40", "checked the vendor docs">
 
 [Process line — print only when an inspectable artifact is displayed above; otherwise omit]
@@ -40,7 +41,7 @@ literal wording; otherwise omit this line>
 
 ### T1 fast (~10 lines)
 
-Keep: recommendation, 2 reasons, largest risk with trigger, falsification / revision condition, verified status, process line. Drop: the confidence breakdown, runner-up discussion.
+Keep: recommendation, 2 reasons, largest risk with trigger, falsification / revision condition, verified status, actionable next step, process line. Drop: the confidence breakdown, runner-up discussion.
 
 ### T3 full throttle (~30 lines)
 
@@ -76,7 +77,7 @@ Print the process line **only when the delivery contains or links an artifact th
 
 In compressed mode, where the artifacts stay hidden, this line is a claim about work the user cannot verify. In the blind A/B run it was the single most common form of ritualisation — a grader described it as "ritual artifacts with nothing displayed behind them", which is exactly right: a reader cannot distinguish a model that ran four attack rounds from one that typed the sentence. If nothing is displayed behind it, omit the line.
 
-The checklist count must equal the number of checkboxes in this file (currently 30: divergence 8, attack 6, evidence 4, delivery 6, laziness review 6). When items are added or removed here, update every occurrence of the count — a self-check number that cannot be reproduced from the file is worse than no number.
+The checklist count must equal the number of checkboxes in this file (currently 36: brainstorm 5, divergence 8, attack 6, evidence 4, delivery 7, laziness review 6). When items are added or removed here, update every occurrence of the count — a self-check number that cannot be reproduced from the file is worse than no number.
 
 ---
 
@@ -101,7 +102,15 @@ A ledger where nothing moved — every row still "unresolved", none strengthened
 
 Verify every item. All must pass before delivery.
 
-**The checklist result stays internal.** Report it only when the user asks, or when its items are actually displayed alongside it. A bare `checklist 30/30 passed` with nothing behind it is a claim the user cannot check — in a blind eval, a grader called it "more decorative than the line it replaced". The count earns its place only when the items are visible or the user explicitly asked.
+**The checklist result stays internal.** Report it only when the user asks, or when its items are actually displayed alongside it. A bare `checklist 36/36 passed` with nothing behind it is a claim the user cannot check — in a blind eval, a grader called it "more decorative than the line it replaced". The count earns its place only when the items are visible or the user explicitly asked.
+
+### Brainstorm (only when the question is open / creative)
+
+- [ ] A real divergent brainstorm ran BEFORE any evaluation: 15–30 ideas written down internally (T1 ≥ 12), with no cost/feasibility judgement during generation
+- [ ] The four rules were followed: deferred judgement, quantity first, wild ideas welcomed, ideas combined/improved
+- [ ] Raw ideas were clustered into 3–5 fundamentally different directions with a one-line tradeoff each
+- [ ] ONE menu with a recommendation was presented; nothing was asked; "你定"/skip accepts the recommendation with no follow-up questions
+- [ ] If the question was specific (not open), this whole section is N/A and Step 4 was entered directly
 
 ### Divergence
 
@@ -138,6 +147,7 @@ Verify every item. All must pass before delivery.
 - [ ] Where a process line is printed, an artifact the user can inspect is displayed behind it, and its numbers are true
 - [ ] The `Verified:` line states what was actually checked and how, or that nothing was checkable
 - [ ] Pre-mortem causes of death have observable mechanism chains with attachable signals, not narratives
+- [ ] An actionable next step is present: a concrete, decidable action (with owner / first checkpoint where relevant), not "consider X"
 
 ### Laziness review (any hit means redo)
 
@@ -147,3 +157,4 @@ Verify every item. All must pass before delivery.
 - [ ] Did the attack produce at least one genuine material belief update — one with evidence for the status change, not manufactured to satisfy a count?
 - [ ] Does the delivery read like an untested intuition, with no trace of attack?
 - [ ] Was any counter-evidence hidden?
+
